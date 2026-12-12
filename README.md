@@ -1,85 +1,191 @@
-SMART CITIZEN GRIEVANCE REDRESSAL SYSTEM
+# 🏛️ Smart Citizen Grievance Redressal System
 
-Speak Up. Report. Auto-Route with Now Assist. Resolve Faster.
+**Speak Up. Report. Auto-Route with Now Assist. Resolve Faster.**
 
-HackNow 2026 | ServiceNow and Capgemini | Problem Statement HOT 7
+**HackNow 2026 | ServiceNow × Capgemini | Problem Statement HOT 7**
 
-PROJECT OVERVIEW
+---
 
-Smart Citizen Grievance Redressal System is a platform developed using ServiceNow to help citizens report their civic problems easily. It connects citizens and municipal officers on one platform. Citizens can report problems related to roads, water supply, streetlights, garbage and drainage. The system uses Now Assist AI to understand complaints, suggest the correct department and set the priority. It also helps officers manage complaints, track progress and resolve issues faster.
+## 📌 Project Overview
 
-TEAM SYNCFORGE
+Smart Citizen Grievance Redressal System is a digital platform developed using ServiceNow to make civic complaint management easier and faster.
 
-Team Lead
-Harika Devi Varre
+It connects citizens and municipal officers through a single platform. Citizens can report public issues, track complaint status and share feedback.
 
-Team Members
-Pamarthi Roshitha Sai Saranya
-Yallapu Sirisha
-Pedapulli Lakshmi Manasa
+**✨ Key Highlights**
 
-PROBLEM STATEMENT
+- 🤖 AI-based complaint classification using Now Assist.
+- 🏢 Automatic department assignment.
+- 🔍 Duplicate complaint detection.
+- 📋 Complaint tracking and resolution.
+- ⭐ Customer satisfaction surveys.
+- 📊 Real-time dashboards and reports.
 
-Citizens face many problems when reporting civic issues. They may not know which department is responsible for their problem. Municipal officers spend more time reading complaints and sending them to the correct departments. Citizens also find it difficult to know the current status of their complaints. Repeated complaints create extra work for officers. There is also a need for a simple way to check department performance and citizen feedback.
+## 👥 Team Syncforge
 
-OUR SOLUTION
+| Role | Name |
+|---|---|
+| **Team Lead** | Harika Devi Varre |
+| Member | Pamarthi Roshitha Sai Saranya |
+| Member | Yallapu Sirisha |
+| Member | Pedapulli Lakshmi Manasa |
 
-Our system provides a single platform where citizens can register complaints and track their progress. Now Assist AI reads the complaint and suggests the correct department and priority. The system automatically sends complaints to the related department and checks for duplicate complaints. Officers can update the complaint status and record the actions taken. Citizens can also share their feedback after the issue is resolved.
+## 🎯 Problem Statement
 
-CITIZEN PORTAL
+Citizens face several difficulties when reporting public issues. Municipal officers also face challenges in managing and resolving complaints.
 
-The Citizen Portal provides a simple interface for users to register and track complaints. It displays complaint details, status and important updates.
+**Major Challenges**
 
-The complaint registration form allows citizens to select the issue type, enter the location, provide a title and describe their problem.
+- Citizens do not know which department handles their problems.
+- Manual complaint checking takes more time.
+- Citizens cannot easily track complaint progress.
+- Repeated complaints increase the workload.
+- Officials find it difficult to monitor department performance.
 
-The Smart Citizen Assistant helps users understand how to register complaints, check complaint status, find the correct department and know about complaint resolution time.
+## 💡 Our Solution
 
-The My Complaints section allows citizens to view all their complaints and check whether they are open, in progress or resolved.
+Our platform provides a simple way to report and manage civic complaints.
 
-The Citizen Help Center provides useful information, frequently asked questions and guidelines about civic services.
+- Citizens can submit complaints through the Citizen Portal.
+- Now Assist AI understands complaints and suggests the correct department and priority.
+- Complaints are automatically assigned to the responsible department.
+- Duplicate complaints are identified to avoid repeated work.
+- Officers can update complaint progress and resolution details.
+- Citizens can share feedback after the issue is resolved.
 
-NOW ASSIST AI AND AUTOMATION
+## 🏙️ Citizen Portal
 
-Our project uses Now Assist AI to understand citizen complaints. It reads the complaint description and identifies the complaint category, suggests the responsible department and recommends the priority level.
+The Citizen Portal provides a simple and user-friendly interface for citizens.
 
-When a new complaint is submitted, the system automatically processes it and assigns it to the correct department. If any error occurs, a backup process helps officers review the complaint manually.
+**Main Features**
 
-The system also includes Duplicate Complaint Detection. It checks whether a similar complaint already exists for the same category and location. If a duplicate is found, it displays a Duplicate Complaint Alert in the Work Notes section and links it to the existing complaint.
+- **🏠 Home Page:** Displays complaint statistics and important updates.
+- **📝 Complaint Registration:** Allows citizens to report civic problems with location and description.
+- **🤖 Smart Citizen Assistant:** Helps citizens with complaint registration, tracking and department information.
+- **📋 My Complaints:** Shows all registered complaints and their current status.
+- **📚 Citizen Help Center:** Provides useful FAQs and knowledge articles.
 
-Now Assist also helps officers by providing a short summary of the complaint. It offers three options in the Work Notes section: Summarize Actions Taken, Suggest Follow-up and Generate Post-Response. These options help officers save time while handling complaints and communicating with citizens.
+## 🤖 Now Assist AI Features
 
-MUNICIPAL DEPARTMENTS
+Our project uses Now Assist AI to reduce manual work and improve complaint handling.
 
-Our system includes five departments to handle different types of complaints.
+**1. Complaint Classification**
 
-Road problems are assigned to the Roads Department.
+- Understands the citizen's complaint description.
+- Identifies the complaint category.
+- Suggests the responsible department.
+- Recommends the priority level.
 
-Water supply problems are assigned to the Water Supply Department.
+**2. Automatic Complaint Assignment**
 
-Streetlight problems are assigned to the Electrical Department.
+- Processes newly submitted complaints.
+- Assigns them to the correct municipal department.
+- Provides a manual review option if an error occurs.
 
-Garbage and cleanliness problems are assigned to the Sanitation Department.
+**3. Duplicate Complaint Detection**
 
-Drainage problems are assigned to the Drainage Department.
+- Checks existing complaints based on category and location.
+- Identifies repeated complaints.
+- Displays a **Duplicate Complaint Alert**.
+- Links duplicate records to the existing complaint.
 
-SLA MANAGEMENT
+**4. Complaint Summarization**
 
-The system uses resolution time limits to help departments complete complaints on time. Priority 2 complaints have a target of 12 days, while Priority 3 and Priority 4 complaints have a target of 20 days. Officers can monitor these timelines and take action when complaints are delayed.
+Now Assist generates a short summary of the complaint, including the issue, actions taken and resolution details.
 
-CUSTOMER FEEDBACK AND DASHBOARDS
+**5. Work Notes Assistance**
 
-After a complaint is resolved and closed, the citizen receives a feedback survey. Citizens can rate the service and share their experience. This helps the municipality understand whether people are satisfied with the service.
+Officers can use three AI-powered options:
 
-The Admin Portal displays important details such as total complaints, open complaints, resolved complaints, pending assignments and SLA breaches.
+- Summarize Actions Taken
+- Suggest Follow-up
+- Generate Post-Response
 
-The project also includes an analytics dashboard with seven charts. These charts show department performance, open and closed complaints, average resolution time, SLA status, escalated complaints, complaint types and citizen satisfaction.
+These options help officers save time and prepare clear updates.
 
-TECHNOLOGIES USED
+## 🏢 Municipal Departments
 
-The project is developed completely on the ServiceNow platform without using external AI APIs.
+The system includes five departments to handle different types of civic issues.
 
-ServiceNow is used for complaint management and application development. Now Assist AI helps understand and summarize complaints. Workflow Studio is used to automate complaint assignment and other processes. Service Portal is used to build the citizen portal. Knowledge Management provides help articles, and Survey Management collects citizen feedback. Platform Analytics is used to display reports and charts.
+| Complaint Type | Assigned Department |
+|---|---|
+| Roads | Roads Department |
+| Water Supply | Water Supply Department |
+| Streetlights | Electrical Department |
+| Sanitation | Sanitation Department |
+| Drainage | Drainage Department |
 
-HOW TO IMPORT THE PROJECT
+## ⏱️ SLA Management
 
-Open ServiceNow Studio and select Import From Source Control. Enter the GitHub repository URL and select the main branch. Make sure the required Now Assist Skill Kit and CSM Complaint Management plugins are available and active in the target instance before importing the application.
+Service Level Agreements help departments resolve complaints within the target time.
+
+- **Priority 2:** 12 days.
+- **Priority 3 and 4:** 20 days.
+
+Officers can monitor complaint timelines and identify delayed cases.
+
+## ⭐ Customer Feedback
+
+After a complaint is closed, the system triggers a customer satisfaction survey.
+
+Citizens can:
+
+- Rate the service.
+- Share their experience.
+- Provide feedback about the resolution.
+
+This helps the municipality understand citizen satisfaction and improve its services.
+
+## 📊 Admin Portal and Analytics
+
+The Admin Portal helps administrators monitor overall complaint activity.
+
+**Admin Dashboard Displays**
+
+- Total complaints.
+- Open complaints.
+- Resolved complaints.
+- SLA breaches.
+- Pending assignments.
+
+**Platform Analytics Includes Seven Reports**
+
+1. Department-wise Performance.
+2. Open vs. Closed Complaints.
+3. Average Resolution Time.
+4. SLA Compliance and Breaches.
+5. Escalated Complaints.
+6. Complaint Trends by Category.
+7. Citizen Satisfaction Score.
+
+## 🛠️ Technologies Used
+
+Our project is developed using the ServiceNow platform without external AI APIs.
+
+| Technology | Purpose |
+|---|---|
+| ServiceNow | Application and complaint management |
+| Now Assist AI | Complaint understanding and summarization |
+| Workflow Studio | Workflow automation |
+| Service Portal | Citizen-facing interface |
+| HTML, CSS, JavaScript | Portal design and development |
+| Knowledge Management | FAQs and help articles |
+| Survey Management | Citizen feedback |
+| Platform Analytics | Reports and dashboards |
+
+## 🚀 How to Import the Project
+
+1. Open ServiceNow Studio.
+2. Select **Import From Source Control**.
+3. Enter the GitHub repository URL.
+4. Select the `main` branch.
+5. Make sure the required Now Assist Skill Kit and CSM Complaint Management plugins are active.
+6. Import the application into the ServiceNow instance.
+
+---
+
+## 🌟 Project Vision
+
+Our goal is to make civic complaint management simpler, faster and more transparent by connecting citizens and municipal departments through AI-powered ServiceNow solutions.
+
+**Team Syncforge | HackNow 2026**
