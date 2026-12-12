@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="one_api_feature_provider">
+    <one_api_feature_provider action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <feature display_value="4b36ee13c4f013107f4474df7f54344c">d86b66dbc4f013107f4474df7f5434e9</feature>
+        <feature_service display_value="OneExtendGenericProvider">5233278353111110c271ddeeff7b129b</feature_service>
+        <feature_service_factory><![CDATA[(function() { return new global.OneExtendGenericProvider(); })()]]></feature_service_factory>
+        <name>Smart Citizen Complaint Classifier provi</name>
+        <short_description>Auto Generated </short_description>
+        <sys_class_name>one_api_feature_provider</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 06:59:34</sys_created_on>
+        <sys_id>506ba6dbc4f013107f4474df7f54344e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Smart Citizen Complaint Classifier provi</sys_name>
+        <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+        <sys_update_name>one_api_feature_provider_506ba6dbc4f013107f4474df7f54344e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 06:59:34</sys_updated_on>
+        <type>FDIH Subflow</type>
+        <type_document display_value="Now LLM Integration">936e514a53b3b110f028ddeeff7b128c</type_document>
+    </one_api_feature_provider>
+</record_update>

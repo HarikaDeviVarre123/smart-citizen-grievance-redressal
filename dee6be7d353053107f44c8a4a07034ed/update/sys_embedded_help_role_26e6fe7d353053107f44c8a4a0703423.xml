@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_embedded_help_role">
+    <sys_embedded_help_role action="INSERT_OR_UPDATE">
+        <order>1000</order>
+        <role display_value="x_snc_smart_citi_0.user" name="x_snc_smart_citi_0.user">a2e6fe7d353053107f44c8a4a0703421</role>
+        <sys_class_name>sys_embedded_help_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-27 15:59:04</sys_created_on>
+        <sys_id>26e6fe7d353053107f44c8a4a0703423</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>a2e6fe7d353053107f44c8a4a0703421</sys_name>
+        <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+        <sys_update_name>sys_embedded_help_role_26e6fe7d353053107f44c8a4a0703423</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-27 15:59:04</sys_updated_on>
+    </sys_embedded_help_role>
+</record_update>

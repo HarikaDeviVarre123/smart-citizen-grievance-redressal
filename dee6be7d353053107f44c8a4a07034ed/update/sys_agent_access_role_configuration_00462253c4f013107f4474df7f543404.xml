@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_agent_access_role_configuration">
+    <sys_agent_access_role_configuration action="INSERT_OR_UPDATE">
+        <action>limit_to_roles</action>
+        <agent>9736ee13c4f013107f4474df7f54348a</agent>
+        <agent_table>sn_nowassist_skill_config</agent_table>
+        <allow_all_session_roles>false</allow_all_session_roles>
+        <description/>
+        <name>Smart Citizen Complaint Classifier</name>
+        <role_list/>
+        <sys_class_name>sys_agent_access_role_configuration</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 06:37:10</sys_created_on>
+        <sys_id>00462253c4f013107f4474df7f543404</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Smart Citizen Complaint Classifier</sys_name>
+        <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+        <sys_update_name>sys_agent_access_role_configuration_00462253c4f013107f4474df7f543404</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 06:37:10</sys_updated_on>
+    </sys_agent_access_role_configuration>
+</record_update>

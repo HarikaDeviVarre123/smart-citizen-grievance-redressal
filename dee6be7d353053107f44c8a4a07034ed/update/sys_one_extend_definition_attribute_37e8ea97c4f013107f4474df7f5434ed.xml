@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_one_extend_definition_attribute">
+    <sys_one_extend_definition_attribute action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>false</advanced>
+        <apply_filter>false</apply_filter>
+        <attribute_label/>
+        <capability display_value="Smart Citizen Complaint Classifier">0b36ee13c4f013107f4474df7f543426</capability>
+        <choice_list/>
+        <contains_large_input>false</contains_large_input>
+        <data_type>glide_record</data_type>
+        <default_value>CMPL0001001</default_value>
+        <definition/>
+        <description>Citizen complaint case record to classify and summarize</description>
+        <group/>
+        <hidden>false</hidden>
+        <info/>
+        <label>Complaint Case</label>
+        <mandatory>true</mandatory>
+        <name>complaint_case</name>
+        <order>100</order>
+        <schema>{"tableName":"sn_complaint_case","sysId":"fb1ce30ed0f013107f4405b4703d56f5"}</schema>
+        <sys_class_name>sys_one_extend_definition_attribute</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 06:48:53</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>37e8ea97c4f013107f4474df7f5434ed</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>complaint_case</sys_name>
+        <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+        <sys_update_name>sys_one_extend_definition_attribute_37e8ea97c4f013107f4474df7f5434ed</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 06:48:53</sys_updated_on>
+        <translate>false</translate>
+        <truncate>false</truncate>
+        <type>input</type>
+        <user_query>false</user_query>
+    </sys_one_extend_definition_attribute>
+    <sys_translated_text action="delete_multiple" query="documentkey=37e8ea97c4f013107f4474df7f5434ed"/>
+</record_update>

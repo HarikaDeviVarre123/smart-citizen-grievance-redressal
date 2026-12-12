@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.activeFilter = c.data.initialFilter || 'all';
+  c.searchText = '';
+
+  c.setFilter = function(f) {
+    c.activeFilter = f;
+  };
+
+  c.filteredList = function() {
+    var list = c.data.complaints || [];
+    var q = (c.searchText || '').toLowerCase().trim();
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      if (c.activeFilter === 'open' && item.is_closed) continue;
+      if (c.activeFilter === 'resolved' && !item.is_closed) continue;
+      if (q) {
+        var hay = (item.number + ' ' + item.short_description + ' ' + item.category + ' ' + item.department + ' ' + item.location).toLowerCase();
+        if (hay.indexOf(q) === -1) continue;
+      }
+      out.push(item);
+    }
+    return out;
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.sc-list-wrap { max-width: 980px; margin: 24px auto; padding: 0 16px; font-family: 'Segoe UI', system-ui, sans-serif; color: #0f2942; }&#13;
+.sc-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }&#13;
+.sc-back-link { color: #1d63dc; font-weight: 600; text-decoration: none; font-size: 14px; }&#13;
+.sc-back-link:hover { text-decoration: underline; }&#13;
+.sc-new-btn { background: #0a2540; color: #fff; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600; }&#13;
+.sc-new-btn:hover { background: #1d63dc; color: #fff; }&#13;
+.sc-panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; box-shadow: 0 6px 20px rgba(10, 37, 64, 0.06); }&#13;
+.sc-panel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }&#13;
+.sc-panel-head h2 { margin: 0 0 4px; font-size: 22px; font-weight: 700; color: #0a2540; }&#13;
+.sc-panel-head p { margin: 0; font-size: 13.5px; color: #64748b; }&#13;
+.sc-search-box input { width: 270px; max-width: 100%; padding: 9px 13px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; }&#13;
+.sc-tabs { display: flex; gap: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 14px; flex-wrap: wrap; }&#13;
+.sc-tab { background: #f8fafc; border: 1px solid #e2e8f0; color: #334155; padding: 8px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }&#13;
+.sc-tab.active { background: #0a2540; color: #fff; border-color: #0a2540; }&#13;
+.sc-cnt { background: #e2e8f0; color: #0f172a; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 700; }&#13;
+.sc-tab.active .sc-cnt { background: rgba(255,255,255,0.2); color: #fff; }&#13;
+.sc-cnt-warn { background: #fef3c7; color: #b45309; }&#13;
+.sc-cnt-ok { background: #dcfce7; color: #15803d; }&#13;
+.sc-empty { text-align: center; padding: 36px 16px; color: #64748b; font-size: 14px; }&#13;
+.sc-items { display: flex; flex-direction: column; gap: 10px; }&#13;
+.sc-item { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 16px; border: 1px solid #e2e8f0; border-radius: 10px; text-decoration: none; color: inherit; transition: border-color 0.15s, background 0.15s; }&#13;
+.sc-item:hover { border-color: #1d63dc; background: #f8fafc; }&#13;
+.sc-item-title { font-size: 15px; font-weight: 600; color: #0f172a; margin-bottom: 4px; }&#13;
+.sc-item-meta { font-size: 12.5px; color: #64748b; display: flex; flex-wrap: wrap; gap: 6px; }&#13;
+.sc-item-meta strong { color: #1d63dc; }&#13;
+.sc-item-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }&#13;
+.sc-pill { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }&#13;
+.sc-pill-open { background: #fef3c7; color: #b45309; }&#13;
+.sc-pill-closed { background: #dcfce7; color: #15803d; }&#13;
+.sc-arrow { color: #94a3b8; font-weight: 700; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>smart_citizen_my_complaints</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Smart Citizen My Complaints</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  var f = ($sp.getParameter('filter') || 'all').toString().toLowerCase();
+  if (f === 'closed' || f === 'resolved') f = 'resolved';
+  else if (f === 'open' || f === 'in_progress' || f === 'pending') f = 'open';
+  else f = 'all';
+  data.initialFilter = f;
+
+  data.complaints = [];
+  data.counts = { all: 0, open: 0, resolved: 0 };
+
+  var gr = new GlideRecord('sn_complaint_case');
+  gr.addQuery('opened_by', gs.getUserID());
+  gr.orderByDesc('sys_created_on');
+  gr.setLimit(100);
+  gr.query();
+
+  while (gr.next()) {
+    var stVal = (gr.getValue('state') || '').toString();
+    var isClosed = (stVal === '3' || stVal === '6');
+    data.counts.all++;
+    if (isClosed) data.counts.resolved++;
+    else data.counts.open++;
+
+    data.complaints.push({
+      sys_id: gr.getUniqueValue(),
+      number: gr.getValue('number'),
+      short_description: gr.getDisplayValue('short_description'),
+      category: gr.getDisplayValue('category') || 'Pending AI',
+      department: gr.getDisplayValue('assignment_group') || gr.getValue('x_snc_smart_citi_0_ai_department') || 'Pending Routing',
+      location: gr.getDisplayValue('location') || '',
+      state: gr.getDisplayValue('state'),
+      is_closed: isClosed,
+      opened_at: (gr.getDisplayValue('opened_at') || gr.getDisplayValue('sys_created_on') || '').split(' ')[0]
+    });
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 02:54:51</sys_created_on>
+        <sys_id>6736f5e9484113107f44b8db2c55275d</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Smart Citizen My Complaints</sys_name>
+        <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+        <sys_update_name>sp_widget_6736f5e9484113107f44b8db2c55275d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 03:01:04</sys_updated_on>
+        <template><![CDATA[<div class="sc-list-wrap">
+  <div class="sc-top-bar">
+    <a href="?id=citizen_home" class="sc-back-link">&larr; Back to Citizen Home</a>
+    <a href="?id=citizen_complaint_submission" class="sc-new-btn">+ Report New Complaint</a>
+  </div>
+
+  <div class="sc-panel">
+    <div class="sc-panel-head">
+      <div>
+        <h2>My Submitted Complaints</h2>
+        <p>Track all your civic grievances, filter by status, or open any case for details.</p>
+      </div>
+      <div class="sc-search-box">
+        <input type="text" ng-model="c.searchText" placeholder="Search ID, issue, department, or city..." />
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="sc-tabs">
+      <button type="button" class="sc-tab" ng-class="{'active': c.activeFilter === 'all'}" ng-click="c.setFilter('all')">
+        All Complaints <span class="sc-cnt">{{c.data.counts.all}}</span>
+      </button>
+      <button type="button" class="sc-tab" ng-class="{'active': c.activeFilter === 'open'}" ng-click="c.setFilter('open')">
+        In Progress / Open <span class="sc-cnt sc-cnt-warn">{{c.data.counts.open}}</span>
+      </button>
+      <button type="button" class="sc-tab" ng-class="{'active': c.activeFilter === 'resolved'}" ng-click="c.setFilter('resolved')">
+        Resolved / Closed <span class="sc-cnt sc-cnt-ok">{{c.data.counts.resolved}}</span>
+      </button>
+    </div>
+
+    <!-- Empty State -->
+    <div class="sc-empty" ng-if="c.filteredList().length === 0">
+      No complaints found in this category.
+    </div>
+
+    <!-- Complaints List -->
+    <div class="sc-items" ng-if="c.filteredList().length > 0">
+      <a class="sc-item" ng-repeat="item in c.filteredList() track by item.sys_id"
+         href="?id=citizen_complaint_submission&sys_id={{item.sys_id}}">
+        <div class="sc-item-main">
+          <div class="sc-item-title">{{item.short_description}}</div>
+          <div class="sc-item-meta">
+            <strong>{{item.number}}</strong>
+            <span>&bull; {{item.category}}</span>
+            <span>&bull; {{item.department}}</span>
+            <span ng-if="item.location">&bull; {{item.location}}</span>
+            <span>&bull; {{item.opened_at}}</span>
+          </div>
+        </div>
+        <div class="sc-item-right">
+          <span class="sc-pill" ng-class="item.is_closed ? 'sc-pill-closed' : 'sc-pill-open'">{{item.state}}</span>
+          <span class="sc-arrow">&rarr;</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

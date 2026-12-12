@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Citizen Complaint Details" section_id="998ece120c7013107f4453096e2e331a" sys_domain="global" table="sn_complaint_case" version="3" view="citizen">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>short_description</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-11-29 03:24:37</sys_created_on>
+            <sys_id>226dd65e0cb013107f4453096e2e33dd</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Citizen Complaint Details" display_value="Citizen Complaint Details" name="sn_complaint_case" sys_domain="global" view="1d6e8a120c7013107f4453096e2e3339">998ece120c7013107f4453096e2e331a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-11-29 03:24:37</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>complaint_type</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-11-29 03:24:37</sys_created_on>
+            <sys_id>ea6dd65e0cb013107f4453096e2e33dd</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Citizen Complaint Details" display_value="Citizen Complaint Details" name="sn_complaint_case" sys_domain="global" view="1d6e8a120c7013107f4453096e2e3339">998ece120c7013107f4453096e2e331a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-11-29 03:24:37</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>issue_occured_at</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-11-29 03:24:37</sys_created_on>
+            <sys_id>a66dd65e0cb013107f4453096e2e33de</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Citizen Complaint Details" display_value="Citizen Complaint Details" name="sn_complaint_case" sys_domain="global" view="1d6e8a120c7013107f4453096e2e3339">998ece120c7013107f4453096e2e331a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-11-29 03:24:37</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>description</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-11-29 03:24:37</sys_created_on>
+            <sys_id>626dd65e0cb013107f4453096e2e33df</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Citizen Complaint Details" display_value="Citizen Complaint Details" name="sn_complaint_case" sys_domain="global" view="1d6e8a120c7013107f4453096e2e3339">998ece120c7013107f4453096e2e331a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-11-29 03:24:37</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>expected_outcome</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-11-29 03:24:37</sys_created_on>
+            <sys_id>2e6dd65e0cb013107f4453096e2e33df</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Citizen Complaint Details" display_value="Citizen Complaint Details" name="sn_complaint_case" sys_domain="global" view="1d6e8a120c7013107f4453096e2e3339">998ece120c7013107f4453096e2e331a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-11-29 03:24:37</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>primary_address</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-11-29 03:24:37</sys_created_on>
+            <sys_id>e66dd65e0cb013107f4453096e2e33e0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Citizen Complaint Details" display_value="Citizen Complaint Details" name="sn_complaint_case" sys_domain="global" view="1d6e8a120c7013107f4453096e2e3339">998ece120c7013107f4453096e2e331a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-11-29 03:24:37</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>location</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-11-29 03:24:37</sys_created_on>
+            <sys_id>a26dd65e0cb013107f4453096e2e33e1</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Citizen Complaint Details" display_value="Citizen Complaint Details" name="sn_complaint_case" sys_domain="global" view="1d6e8a120c7013107f4453096e2e3339">998ece120c7013107f4453096e2e331a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-11-29 03:24:37</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Citizen Complaint Details</caption>
+            <header>false</header>
+            <name>sn_complaint_case</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-11-29 02:19:32</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>998ece120c7013107f4453096e2e331a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>sn_complaint_case</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+            <sys_update_name>sys_ui_section_998ece120c7013107f4453096e2e331a</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-11-29 02:19:32</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Citizen" name="citizen">1d6e8a120c7013107f4453096e2e3339</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

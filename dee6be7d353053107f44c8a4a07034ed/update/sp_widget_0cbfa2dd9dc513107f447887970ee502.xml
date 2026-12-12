@@ -1,0 +1,790 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.trackInput = '';
+  c.chatOpen = false;
+  c.chatInput = '';
+  c.chatTopic = '';
+  c.chatMessages = [
+    {
+      from: 'bot',
+      text: 'Hello! Welcome to Smart Citizen Grievance Redressal System.\nI\'m your virtual civic assistant. How can I help you today?'
+    }
+  ];
+
+  c.openChat = function() {
+    c.chatOpen = true;
+  };
+
+  c.trackComplaint = function() {
+    c.server.get({
+      action: 'track',
+      number: c.trackInput
+    }).then(function(response) {
+      if (response.data.tracked) {
+        c.data.tracked = response.data.tracked;
+      }
+      c.data.trackError = response.data.trackError || '';
+    });
+  };
+
+  c.sendChat = function() {
+    var txt = (c.chatInput || '').trim();
+    if (!txt) return;
+    c.chatMessages.push({ from: 'user', text: txt });
+    c.chatInput = '';
+    c.server.get({
+      action: 'chat',
+      query: txt,
+      topic: c.chatTopic
+    }).then(function(response) {
+      if (response.data && response.data.chatReply) {
+        c.chatMessages.push(response.data.chatReply);
+        c.chatTopic = response.data.chatTopic || '';
+      }
+      if (response.data && response.data.tracked) {
+        c.data.tracked = response.data.tracked;
+      }
+    });
+  };
+
+  c.askQuick = function(q) {
+    c.chatInput = q;
+    c.sendChat();
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.cit-shell { background: #f4f7fb; border-radius: 14px; overflow: hidden; border: 1px solid #dce5f2; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1e293b; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08); }&#13;
+.cit-topbar { background: linear-gradient(90deg, #0b2239 0%, #103254 100%); color: #fff; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }&#13;
+.cit-brand { display: flex; align-items: center; gap: 12px; }&#13;
+.cit-logo { width: 38px; height: 38px; border-radius: 9px; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; }&#13;
+.cit-brand-title { font-size: 16px; font-weight: 700; line-height: 1.2; }&#13;
+.cit-brand-sub { font-size: 11px; color: #cbd5e1; }&#13;
+.cit-search { flex: 1; max-width: 380px; min-width: 220px; position: relative; }&#13;
+.cit-search i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #64748b; font-size: 13px; }&#13;
+.cit-search input { width: 100%; padding: 8px 14px 8px 34px; border-radius: 999px; border: none; font-size: 13px; color: #0f172a; outline: none; }&#13;
+.cit-user { display: flex; align-items: center; gap: 8px; }&#13;
+.cit-user i { font-size: 26px; color: #93c5fd; }&#13;
+.cit-uname { font-size: 13px; font-weight: 600; line-height: 1.2; }&#13;
+.cit-urole { font-size: 11px; color: #cbd5e1; }&#13;
+&#13;
+.cit-body { display: flex; min-height: 560px; }&#13;
+.cit-sidebar { width: 200px; flex-shrink: 0; background: #0f2942; color: #cbd5e1; padding: 14px 10px; display: flex; flex-direction: column; justify-content: space-between; }&#13;
+.cit-nav { display: flex; flex-direction: column; gap: 4px; }&#13;
+.cit-nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; color: #dbeafe !important; text-decoration: none !important; font-size: 13px; font-weight: 500; transition: background 0.15s ease; }&#13;
+.cit-nav-item:hover { background: rgba(255,255,255,0.1); }&#13;
+.cit-nav-item.active { background: #1d63dc; color: #fff !important; font-weight: 600; }&#13;
+.cit-side-foot { padding: 12px 10px; font-size: 11px; color: #94a3b8; display: flex; align-items: center; gap: 8px; border-top: 1px solid rgba(255,255,255,0.1); }&#13;
+&#13;
+.cit-main { flex: 1; padding: 16px 18px; min-width: 0; }&#13;
+.cit-hero {&#13;
+  background: linear-gradient(90deg, #eff6ff 0%, #eff6ff 42%, rgba(239,246,255,0.45) 68%, rgba(239,246,255,0.1) 100%),&#13;
+              url('x_snc_smart_citi_0.sc_hero_skyline.jpg') right center / contain no-repeat;&#13;
+  background-color: #e8f1fb;&#13;
+  border: 1px solid #d7e6f9; border-radius: 12px; padding: 20px 24px;&#13;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;&#13;
+  margin-bottom: 14px; min-height: 125px;&#13;
+}&#13;
+.cit-hero h1 { margin: 0 0 4px 0; font-size: 22px; font-weight: 800; color: #0f172a; }&#13;
+.cit-hero p { margin: 0 0 12px 0; font-size: 13px; color: #475569; }&#13;
+.cit-hero-btn { display: inline-flex; align-items: center; gap: 8px; background: #0f2d52; color: #fff !important; padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none !important; transition: transform 0.15s ease, background 0.15s ease; }&#13;
+.cit-hero-btn:hover { background: #1d4ed8; transform: translateY(-1px); }&#13;
+.motto-txt { font-size: 15px; font-weight: 700; font-style: italic; color: #0f2d52; text-align: right; text-shadow: 0 1px 4px rgba(255,255,255,0.9); padding-right: 110px; }&#13;
+&#13;
+.cit-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 14px; }&#13;
+.cit-kpi { border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; border: 1px solid transparent; background: #fff; }&#13;
+.ck-blue { background: #f0f6ff; border-color: #dbeafe; } .ck-blue .ck-icon { background: #2563eb; }&#13;
+.ck-green { background: #f0fdf4; border-color: #dcfce7; } .ck-green .ck-icon { background: #16a34a; }&#13;
+.ck-amber { background: #fffbeb; border-color: #fef3c7; } .ck-amber .ck-icon { background: #f59e0b; }&#13;
+.ck-purple { background: #f5f3ff; border-color: #ede9fe; } .ck-purple .ck-icon { background: #7c3aed; }&#13;
+.ck-icon { width: 38px; height: 38px; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }&#13;
+.ck-lbl { font-size: 11px; font-weight: 600; color: #475569; }&#13;
+.ck-num { font-size: 22px; font-weight: 800; color: #0f172a; line-height: 1.15; }&#13;
+.ck-link { font-size: 11px; font-weight: 600; color: #1d4ed8 !important; text-decoration: none !important; }&#13;
+.ck-link:hover { text-decoration: underline !important; }&#13;
+&#13;
+.cit-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 14px; }&#13;
+.cit-grid-3-bot { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }&#13;
+.cit-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; min-width: 0; overflow: hidden; }&#13;
+.cit-card-title { font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }&#13;
+.cit-card-sub { font-size: 12px; color: #64748b; margin-bottom: 10px; }&#13;
+.cit-card-head-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }&#13;
+.cit-badge-num { font-size: 11px; font-weight: 700; background: #dbeafe; color: #1d4ed8; padding: 2px 8px; border-radius: 999px; }&#13;
+&#13;
+.cit-cat-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(68px, 1fr)); gap: 6px; margin-bottom: 4px; }&#13;
+.cat-tile { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 4px; text-align: center; text-decoration: none !important; color: #1e293b !important; font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.15s ease; }&#13;
+.cat-tile:hover { background: #eff6ff; border-color: #60a5fa; transform: translateY(-1px); }&#13;
+.cat-tile i { font-size: 16px; }&#13;
+.txt-blue { color: #2563eb; } .txt-teal { color: #0d9488; } .txt-amber { color: #f59e0b; } .txt-purple { color: #7c3aed; } .txt-pink { color: #ec4899; } .txt-green { color: #16a34a; } .txt-navy { color: #0f2d52; }&#13;
+&#13;
+.cit-dark-btn { display: block; width: 100%; text-align: center; background: #0f2d52; color: #fff !important; border: none; border-radius: 999px; padding: 9px 14px; font-size: 12px; font-weight: 600; text-decoration: none !important; cursor: pointer; transition: background 0.15s ease, transform 0.15s ease; }&#13;
+.cit-dark-btn:hover { background: #1d4ed8; transform: translateY(-1px); }&#13;
+.cit-track-input { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 12px; margin-bottom: 8px; outline: none; }&#13;
+.cit-track-input:focus { border-color: #2563eb; }&#13;
+.cit-err { margin-top: 6px; font-size: 11px; color: #dc2626; font-weight: 600; }&#13;
+&#13;
+.cit-help-card { background: #e0f2fe; border-color: #bae6fd; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-right: 6px; }&#13;
+.cit-help-left { flex: 1; min-width: 0; }&#13;
+.help-img { width: 105px; height: 105px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }&#13;
+.cit-outline-btn { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; background: #fff; color: #0f2d52 !important; border: 1px solid #93c5fd; padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; text-decoration: none !important; cursor: pointer; transition: background 0.15s ease; }&#13;
+.cit-outline-btn:hover { background: #eff6ff; }&#13;
+&#13;
+.cit-track-summary { margin-bottom: 10px; font-size: 12px; }&#13;
+.cit-track-summary strong { display: block; color: #0f172a; }&#13;
+.cit-track-summary span { color: #64748b; font-size: 11px; }&#13;
+&#13;
+.cit-stepper { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; padding-top: 4px; }&#13;
+.step-item { text-align: center; flex: 1; min-width: 0; }&#13;
+.step-dot { width: 26px; height: 26px; border-radius: 50%; margin: 0 auto 4px; background: #e2e8f0; color: #64748b; display: flex; align-items: center; justify-content: center; font-size: 12px; }&#13;
+.step-item.done .step-dot { background: #2563eb; color: #fff; }&#13;
+.step-lbl { font-size: 11px; font-weight: 700; color: #1e293b; }&#13;
+.step-dt { font-size: 10px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }&#13;
+.step-line { height: 2px; background: #e2e8f0; flex: 0.6; margin-top: 12px; }&#13;
+.step-line.done { background: #2563eb; }&#13;
+&#13;
+.cit-info-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }&#13;
+.cit-info-list a { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; border-radius: 6px; background: #f8fafc; color: #1e293b !important; text-decoration: none !important; font-size: 12px; transition: background 0.15s ease; }&#13;
+.cit-info-list a:hover { background: #eff6ff; color: #1d4ed8 !important; }&#13;
+&#13;
+.cit-green-card { background: #dcfce7; border-color: #bbf7d0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-right: 8px; }&#13;
+.cit-green-left { flex: 1; min-width: 0; }&#13;
+.earth-img { width: 92px; height: 92px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }&#13;
+.cit-green-btn { display: inline-block; white-space: nowrap; background: #15803d; color: #fff !important; padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; text-decoration: none !important; transition: background 0.15s ease; }&#13;
+.cit-green-btn:hover { background: #166534; }&#13;
+&#13;
+/* Virtual Civic Assistant Chatbot */&#13;
+.cit-chat-fab { position: fixed; bottom: 22px; right: 24px; z-index: 9999; background: linear-gradient(135deg, #0b2239 0%, #1d63dc 100%); color: #fff; border: none; border-radius: 999px; padding: 12px 20px; font-size: 13.5px; font-weight: 700; box-shadow: 0 10px 26px rgba(15, 45, 82, 0.35); cursor: pointer; display: flex; align-items: center; gap: 8px; }&#13;
+.cit-chat-fab:hover { transform: translateY(-2px); }&#13;
+.cit-chat-box { position: fixed; bottom: 22px; right: 24px; z-index: 10000; width: 380px; max-width: calc(100vw - 24px); background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; box-shadow: 0 18px 46px rgba(15, 23, 42, 0.30); display: flex; flex-direction: column; overflow: hidden; }&#13;
+.cit-chat-head { background: linear-gradient(90deg, #0b2239 0%, #103254 100%); color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }&#13;
+.chat-head-left { display: flex; align-items: center; gap: 10px; }&#13;
+.chat-avatar { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; font-size: 15px; }&#13;
+.chat-title { font-size: 14px; font-weight: 700; line-height: 1.2; }&#13;
+.chat-sub { font-size: 11px; color: #cbd5e1; display: flex; align-items: center; gap: 5px; }&#13;
+.online-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; display: inline-block; }&#13;
+.chat-head-right { display: flex; align-items: center; gap: 8px; }&#13;
+.chat-active-pill { background: rgba(74, 222, 128, 0.2); color: #86efac; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }&#13;
+.cit-chat-close { background: rgba(255,255,255,0.16); border: none; color: #fff; width: 26px; height: 26px; border-radius: 50%; font-size: 17px; line-height: 24px; text-align: center; cursor: pointer; padding: 0; }&#13;
+.cit-chat-msgs { height: 295px; overflow-y: auto; padding: 12px 14px; background: #f1f5f9; display: flex; flex-direction: column; gap: 10px; }&#13;
+.cit-msg { display: flex; }&#13;
+.msg-user { justify-content: flex-end; }&#13;
+.msg-bot { justify-content: flex-start; }&#13;
+.msg-bubble { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 12.5px; line-height: 1.48; white-space: pre-line; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05); }&#13;
+.msg-user .msg-bubble { background: #1d63dc; color: #fff; border-bottom-right-radius: 4px; }&#13;
+.msg-bot .msg-bubble { background: #fff; color: #0f172a; border: 1px solid #e2e8f0; border-bottom-left-radius: 4px; }&#13;
+.msg-link { display: inline-block; margin-top: 8px; background: #0f2d52; color: #fff !important; padding: 6px 12px; border-radius: 8px; font-weight: 600; font-size: 11.5px; text-decoration: none !important; }&#13;
+.msg-link:hover { background: #1d63dc; }&#13;
+.cit-chat-menu { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }&#13;
+.cit-chat-menu button { width: 100%; text-align: left; background: #fff; border: 1px solid #dbeafe; color: #0f2d52; padding: 8px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background 0.15s ease; }&#13;
+.cit-chat-menu button:hover { background: #eff6ff; border-color: #60a5fa; }&#13;
+.cit-chat-menu button.menu-emerg { border-color: #fecaca; color: #b91c1c; background: #fef2f2; }&#13;
+.cit-chat-menu button.menu-emerg:hover { background: #fee2e2; }&#13;
+.cit-chat-chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 8px 10px; background: #fff; border-top: 1px solid #e2e8f0; }&#13;
+.cit-chat-chips button { background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 999px; cursor: pointer; }&#13;
+.cit-chat-chips button:hover { background: #dbeafe; }&#13;
+.cit-chat-form { display: flex; border-top: 1px solid #e2e8f0; padding: 9px 10px; gap: 8px; background: #fff; align-items: center; }&#13;
+.cit-chat-form input { flex: 1; border: 1px solid #cbd5e1; border-radius: 999px; padding: 8px 13px; font-size: 12.5px; outline: none; }&#13;
+.cit-chat-form input:focus { border-color: #1d63dc; }&#13;
+.cit-chat-form button { background: #0f2d52; color: #fff; border: none; border-radius: 50%; width: 34px; height: 34px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }&#13;
+.cit-chat-form button:hover { background: #1d63dc; }&#13;
+&#13;
+@media (max-width: 900px) {&#13;
+  .cit-sidebar { display: none; }&#13;
+  .cit-grid-3-bot { grid-template-columns: 1fr; }&#13;
+  .motto-txt { padding-right: 0; }&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>smart_citizen_home_banner</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Smart Citizen Home Banner</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  var userId = gs.getUserID();
+  var isStaff = gs.hasRole('admin') || gs.hasRole('sn_customerservice_agent');
+
+  function buildTracked(gr) {
+    var stVal = gr.getValue('state');
+    var dept = gr.getDisplayValue('assignment_group') || gr.getValue('x_snc_smart_citi_0_ai_department') || 'Pending';
+    var step = 1;
+    if (gr.getValue('assignment_group')) step = 2;
+    if (stVal == '18' || stVal == '20' || stVal == '21') step = 3;
+    if (stVal == '3' || stVal == '6') step = 4;
+    return {
+      number: gr.getValue('number'),
+      short_description: gr.getValue('short_description') || '(No description)',
+      category: gr.getDisplayValue('category') || 'Civic Issue',
+      department: dept,
+      state: gr.getDisplayValue('state') || 'Open',
+      priority: gr.getDisplayValue('priority') || '3 - Moderate',
+      opened: gr.getDisplayValue('opened_at'),
+      step: step
+    };
+  }
+
+  function getLatestSurveyUrl() {
+    var url = '?id=citizen_feedback';
+    var sGr = new GlideRecord('asmt_assessment_instance');
+    sGr.addQuery('user', userId);
+    sGr.addQuery('state', 'IN', 'ready,wip');
+    sGr.orderByDesc('sys_created_on');
+    sGr.setLimit(1);
+    sGr.query();
+    if (sGr.next()) {
+      url = '?id=take_survey&instance_id=' + sGr.getUniqueValue();
+    }
+    return url;
+  }
+
+  if (input && input.action === 'track') {
+    var num = (input.number || '').toUpperCase().trim();
+    data.trackError = '';
+    if (!num) {
+      data.trackError = 'Please enter a Complaint ID (e.g. CMPL0001026).';
+      return;
+    }
+    var tgr = new GlideRecord('sn_complaint_case');
+    tgr.addQuery('number', num);
+    tgr.setLimit(1);
+    tgr.query();
+    if (tgr.next()) {
+      if (tgr.getValue('opened_by') == userId || isStaff) {
+        data.tracked = buildTracked(tgr);
+      } else {
+        data.trackError = 'For privacy, you can only track complaints submitted by your account.';
+      }
+    } else {
+      data.trackError = 'No complaint found with ID ' + num;
+    }
+    return;
+  }
+
+  if (input && input.action === 'chat') {
+    var q = (input.query || '').toString().trim();
+    var ql = q.toLowerCase();
+    var prevTopic = (input.topic || '').toString();
+    data.chatTopic = '';
+
+    // 7. EMERGENCY & SAFETY GUIDANCE (highest priority)
+    if (ql.indexOf('emergency') > -1 || ql.indexOf('wire') > -1 || ql.indexOf('shock') > -1 ||
+        ql.indexOf('danger') > -1 || ql.indexOf('fire') > -1 || ql.indexOf('burst') > -1 ||
+        ql.indexOf('spark') > -1 || ql.indexOf('life') > -1) {
+      data.chatReply = {
+        from: 'bot',
+        text: 'SAFETY ALERT: Stay well away from fallen electric wires, open manholes, or major bursts!\n\nOfficial Emergency Contacts:\n• National Emergency: 112\n• Electricity Shock / Fallen Wire: 1912\n• Fire / Ambulance: 101 / 108\n• Municipal Helpline: 155304\n\nAfter ensuring safety, you can also log a High Priority civic complaint below:',
+        linkUrl: '?id=citizen_complaint_submission',
+        linkText: 'Report Urgent Issue'
+      };
+      return;
+    }
+
+    // 2. TRACK SPECIFIC COMPLAINT BY ID (with Owner Authentication check)
+    var matchId = q.toUpperCase().match(/CMPL\d+/);
+    if (matchId) {
+      var cgr = new GlideRecord('sn_complaint_case');
+      cgr.addQuery('number', matchId[0]);
+      cgr.setLimit(1);
+      cgr.query();
+      if (cgr.next()) {
+        if (cgr.getValue('opened_by') == userId || isStaff) {
+          var tr = buildTracked(cgr);
+          data.tracked = tr;
+          var slaInfo = '';
+          try {
+            var slaGr = new GlideRecord('task_sla');
+            slaGr.addQuery('task', cgr.getUniqueValue());
+            slaGr.addQuery('stage', 'in_progress');
+            slaGr.setLimit(1);
+            slaGr.query();
+            if (slaGr.next()) {
+              slaInfo = '\nSLA Remaining: ' + (slaGr.getDisplayValue('business_time_left') || 'Active');
+            }
+          } catch (slaErr) {}
+          data.chatReply = {
+            from: 'bot',
+            text: tr.number + ': ' + tr.short_description + '\nStatus: ' + tr.state + '\nDepartment: ' + tr.department + '\nPriority: ' + tr.priority + slaInfo,
+            linkUrl: '?id=citizen_complaint_submission&sys_id=' + cgr.getUniqueValue(),
+            linkText: 'Open Case Details'
+          };
+        } else {
+          data.chatReply = {
+            from: 'bot',
+            text: 'Privacy Check: Detailed status for ' + matchId[0] + ' is restricted to the citizen who submitted it. You can view your own complaints below:',
+            linkUrl: '?id=my_complaints&filter=all',
+            linkText: 'View My Complaints'
+          };
+        }
+      } else {
+        data.chatReply = { from: 'bot', text: 'I could not find ' + matchId[0] + '. Please double-check your CMPL number (e.g. CMPL0001058).' };
+      }
+      return;
+    }
+
+    // Multi-turn follow-up when user continues reporting conversation
+    if (prevTopic.indexOf('intake:') === 0 && (ql === 'yes' || ql === 'ok' || ql === 'sure' || ql.indexOf('main') > -1 || ql.indexOf('near') > -1 || ql.indexOf('opposite') > -1 || ql.indexOf('road') > -1 || ql.indexOf('street') > -1)) {
+      var catKey = prevTopic.split(':')[1] || '';
+      var deptMap = {
+        'Roads': 'Roads Department',
+        'Water%20Supply': 'Water Supply Department',
+        'Streetlights': 'Electrical Department',
+        'Sanitation': 'Sanitation Department',
+        'Drainage': 'Drainage Department'
+      };
+      var deptGuess = deptMap[catKey] || 'our municipal department via Now Assist AI';
+      if (ql === 'yes' || ql === 'ok' || ql === 'sure') {
+        data.chatReply = {
+          from: 'bot',
+          text: 'Great! Open the Complaint Form below — I\'ll guide you: select your City/Area, enter a short title, and paste your landmark details.',
+          linkUrl: '?id=citizen_complaint_submission' + (catKey ? '&category=' + catKey : ''),
+          linkText: 'Open Complaint Submission Form'
+        };
+      } else {
+        data.chatTopic = prevTopic;
+        data.chatReply = {
+          from: 'bot',
+          text: 'Got it! That issue can be routed to ' + deptGuess + '. Would you like me to open the complaint submission form so you can submit it now?',
+          linkUrl: '?id=citizen_complaint_submission' + (catKey ? '&category=' + catKey : ''),
+          linkText: 'Open Complaint Form'
+        };
+      }
+      return;
+    }
+
+    // 5. FEEDBACK & ESCALATION
+    if (ql.indexOf('escalat') > -1 || ql.indexOf('not resolved') > -1 || ql.indexOf('unsatisfactory') > -1 || ql.indexOf('delay') > -1 || ql.indexOf('feedback') > -1 || ql.indexOf('survey') > -1 || ql.indexOf('rate') > -1) {
+      data.chatReply = {
+        from: 'bot',
+        text: 'Feedback & Escalation Guide:\n• Unresolved / Delayed Case: Open your case from "My Complaints" to review SLA & assigned department, or contact Municipal Helpline 155304 for urgent escalation.\n• Rate a Closed Case: Submit your Customer Satisfaction Survey directly below!',
+        linkUrl: getLatestSurveyUrl(),
+        linkText: 'Open Feedback Form'
+      };
+      return;
+    }
+
+    // 4. SUBMISSION GUIDANCE (Form fields, location, photo, description)
+    if (ql.indexOf('photo') > -1 || ql.indexOf('upload') > -1 || ql.indexOf('address') > -1 || ql.indexOf('what should i write') > -1 || ql.indexOf('detail') > -1 || ql.indexOf('guidance') > -1) {
+      data.chatReply = {
+        from: 'bot',
+        text: 'Step-by-Step Form Guidance:\n1. Location / City: Select your city (e.g. Hyderabad, Vijayawada) or pick "Other" to type your exact Ward/Street.\n2. Complaint Title: Short summary (e.g. Broken streetlight near Gandhi Park).\n3. Description: Include landmark, street name, duration & safety impact.\n4. Photo: Describe visual damage clearly; attachments can be shared with department follow-ups.',
+        linkUrl: '?id=citizen_complaint_submission',
+        linkText: 'Go to Complaint Form'
+      };
+      return;
+    }
+
+    // 1. REGISTER A COMPLAINT (or specific civic issue mentioned)
+    if (ql.indexOf('register') > -1 || ql.indexOf('submit') > -1 || ql.indexOf('how to report') > -1 || ql.indexOf('help me report') > -1 ||
+        ql.indexOf('broken') > -1 || ql.indexOf('pothole') > -1 || ql.indexOf('leak') > -1 || ql.indexOf('overflow') > -1) {
+      var detectedCat = '';
+      if (ql.indexOf('light') > -1 || ql.indexOf('lamp') > -1) detectedCat = 'Streetlights';
+      else if (ql.indexOf('road') > -1 || ql.indexOf('pothole') > -1) detectedCat = 'Roads';
+      else if (ql.indexOf('water') > -1 || ql.indexOf('leak') > -1) detectedCat = 'Water%20Supply';
+      else if (ql.indexOf('garbage') > -1 || ql.indexOf('trash') > -1) detectedCat = 'Sanitation';
+      else if (ql.indexOf('drain') > -1 || ql.indexOf('sewer') > -1) detectedCat = 'Drainage';
+
+      data.chatTopic = 'intake:' + detectedCat;
+      data.chatReply = {
+        from: 'bot',
+        text: 'I can help you report this issue! Please share or keep these details ready:\n• Location / City & nearby landmark\n• Brief description of the problem & duration\n\nReply here with your landmark (or click below to open the form directly):',
+        linkUrl: '?id=citizen_complaint_submission' + (detectedCat ? '&category=' + detectedCat : ''),
+        linkText: 'Open Complaint Form'
+      };
+      return;
+    }
+
+    // 2B. TRACK COMPLAINT & STATUS MEANINGS
+    if (ql.indexOf('in progress') > -1 || ql.indexOf('mean') > -1) {
+      data.chatReply = {
+        from: 'bot',
+        text: '"In Progress / Open" means Now Assist AI has classified your grievance and assigned it to the municipal department, and field officers are reviewing or resolving it.'
+      };
+      return;
+    }
+    if (ql.indexOf('track') > -1 || ql.indexOf('status') > -1 || ql.indexOf('where is my') > -1) {
+      var lgrChat = new GlideRecord('sn_complaint_case');
+      lgrChat.addQuery('opened_by', userId);
+      lgrChat.orderByDesc('sys_created_on');
+      lgrChat.setLimit(1);
+      lgrChat.query();
+      if (lgrChat.next()) {
+        var ltr = buildTracked(lgrChat);
+        data.tracked = ltr;
+        data.chatReply = {
+          from: 'bot',
+          text: 'Your latest complaint is ' + ltr.number + ' (' + ltr.short_description + ').\nStatus: ' + ltr.state + ' | Assigned: ' + ltr.department + '\n\nType any of your CMPL IDs (e.g. CMPL0001058) to check a specific case!',
+          linkUrl: '?id=my_complaints&filter=all',
+          linkText: 'View My Complaints'
+        };
+      } else {
+        data.chatReply = {
+          from: 'bot',
+          text: 'You have not submitted any complaints under your account yet. Click below to register your first grievance!',
+          linkUrl: '?id=citizen_complaint_submission',
+          linkText: 'Register a Complaint'
+        };
+      }
+      return;
+    }
+
+    // 3. CIVIC ISSUE INFORMATION & DEPARTMENTS
+    if (ql.indexOf('department') > -1 || ql.indexOf('who handles') > -1 || ql.indexOf('road') > -1 || ql.indexOf('water') > -1 || ql.indexOf('garbage') > -1 || ql.indexOf('light') > -1 || ql.indexOf('drain') > -1) {
+      data.chatReply = {
+        from: 'bot',
+        text: 'Department Routing Directory (Auto-routed by Now Assist AI):\n• Road damage / Potholes → Roads Department\n• Water leaks / Supply → Water Supply Department\n• Streetlights / Power → Electrical Department\n• Garbage / Cleanliness → Sanitation Department\n• Blocked drains / Flooding → Drainage Department',
+        linkUrl: '?id=citizen_complaint_submission',
+        linkText: 'Report an Issue'
+      };
+      return;
+    }
+
+    // 6. FAQS & KNOWLEDGE ASSISTANCE
+    if (ql.indexOf('faq') > -1 || ql.indexOf('sla') > -1 || ql.indexOf('how long') > -1 || ql.indexOf('what happens') > -1 || ql.indexOf('type') > -1 || ql.indexOf('knowledge') > -1) {
+      var kbNote = '';
+      try {
+        var kbGr = new GlideRecord('kb_knowledge');
+        kbGr.addQuery('workflow_state', 'published');
+        kbGr.setLimit(2);
+        kbGr.query();
+        while (kbGr.next()) {
+          kbNote += '\n• ' + kbGr.getDisplayValue('short_description');
+        }
+      } catch (kbErr) {}
+      data.chatReply = {
+        from: 'bot',
+        text: 'FAQs & Resolution Timelines:\n• What happens after submit? Now Assist AI classifies your issue & assigns the right department within seconds.\n• SLA Timelines: High Priority (P2) = 12 Days | Standard (P3-4) = 20 Days.\n• Categories: Roads, Water Supply, Streetlights, Sanitation, Drainage.' + (kbNote ? '\n\nPublished Guides:' + kbNote : ''),
+        linkUrl: '?id=kb_home',
+        linkText: 'Open Knowledge Base'
+      };
+      return;
+    }
+
+    data.chatReply = {
+      from: 'bot',
+      text: 'I can help you with:\n1. Registering a complaint (e.g. "broken streetlight")\n2. Tracking your CMPL ID (type e.g. CMPL0001058)\n3. Finding the right department\n4. SLA & FAQs\n5. Escalation, Feedback & Emergency Contacts!'
+    };
+    return;
+  }
+
+  data.userName = gs.getUserDisplayName() || 'Citizen';
+  data.total = 0;
+  data.open = 0;
+  data.closed = 0;
+
+  var gaT = new GlideAggregate('sn_complaint_case');
+  gaT.addQuery('opened_by', userId);
+  gaT.addAggregate('COUNT');
+  gaT.query();
+  if (gaT.next()) data.total = parseInt(gaT.getAggregate('COUNT'), 10) || 0;
+
+  var gaO = new GlideAggregate('sn_complaint_case');
+  gaO.addQuery('opened_by', userId);
+  gaO.addQuery('active', true);
+  gaO.addAggregate('COUNT');
+  gaO.query();
+  if (gaO.next()) data.open = parseInt(gaO.getAggregate('COUNT'), 10) || 0;
+
+  var gaC = new GlideAggregate('sn_complaint_case');
+  gaC.addQuery('opened_by', userId);
+  gaC.addQuery('state', 'IN', '3,6');
+  gaC.addAggregate('COUNT');
+  gaC.query();
+  if (gaC.next()) data.closed = parseInt(gaC.getAggregate('COUNT'), 10) || 0;
+
+  var gaS = new GlideAggregate('asmt_metric_result');
+  gaS.addQuery('user', userId);
+  gaS.addQuery('actual_value', '>', 0);
+  gaS.addAggregate('AVG', 'actual_value');
+  gaS.query();
+  if (gaS.next() && gaS.getAggregate('AVG', 'actual_value')) {
+    data.csatDisplay = parseFloat(gaS.getAggregate('AVG', 'actual_value')).toFixed(1);
+  } else {
+    data.csatDisplay = '--';
+  }
+
+  data.latestSurveyUrl = getLatestSurveyUrl();
+
+  var lgr = new GlideRecord('sn_complaint_case');
+  lgr.addQuery('opened_by', userId);
+  lgr.orderByDesc('sys_created_on');
+  lgr.setLimit(1);
+  lgr.query();
+  if (lgr.next()) {
+    data.tracked = buildTracked(lgr);
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 12:27:39</sys_created_on>
+        <sys_id>0cbfa2dd9dc513107f447887970ee502</sys_id>
+        <sys_mod_count>12</sys_mod_count>
+        <sys_name>Smart Citizen Home Banner</sys_name>
+        <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+        <sys_update_name>sp_widget_0cbfa2dd9dc513107f447887970ee502</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 05:17:37</sys_updated_on>
+        <template><![CDATA[<div class="cit-shell">
+  <!-- Top Navy Header -->
+  <div class="cit-topbar">
+    <div class="cit-brand">
+      <div class="cit-logo"><i class="fa fa-university"></i></div>
+      <div>
+        <div class="cit-brand-title">Smart Citizen Grievance Redressal System</div>
+        <div class="cit-brand-sub">Speak Up &nbsp;•&nbsp; Report &nbsp;•&nbsp; Get it Resolved</div>
+      </div>
+    </div>
+    <form class="cit-search" ng-submit="c.trackComplaint()">
+      <i class="fa fa-search"></i>
+      <input type="text" ng-model="c.trackInput" placeholder="Search complaint ID (e.g. CMPL0001026)..." />
+    </form>
+    <div class="cit-user">
+      <i class="fa fa-user-circle"></i>
+      <div>
+        <div class="cit-uname">{{data.userName}}</div>
+        <div class="cit-urole">Citizen</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar + Content -->
+  <div class="cit-body">
+    <div class="cit-sidebar">
+      <div class="cit-nav">
+        <a href="?id=citizen_home" class="cit-nav-item active"><i class="fa fa-home"></i> Home</a>
+        <a href="?id=my_complaints&filter=all" class="cit-nav-item"><i class="fa fa-file-text-o"></i> My Complaints</a>
+        <a href="#cit-tracker" class="cit-nav-item"><i class="fa fa-check-square-o"></i> Track Status</a>
+        <a href="?id=citizen_complaint_submission" class="cit-nav-item"><i class="fa fa-plus-circle"></i> Report Issue</a>
+        <a href="?id=citizen_help_center" class="cit-nav-item"><i class="fa fa-book"></i> Help Center</a>
+        <a href="{{data.latestSurveyUrl}}" class="cit-nav-item"><i class="fa fa-star-o"></i> Rate Us / Surveys</a>
+      </div>
+      <div class="cit-side-foot">
+        <i class="fa fa-building-o"></i>
+        <div>Together for a<br/>Better City</div>
+      </div>
+    </div>
+
+    <div class="cit-main">
+      <!-- Welcome Hero Banner with Skyline Image -->
+      <div class="cit-hero">
+        <div class="cit-hero-left">
+          <h1>Welcome, {{data.userName}}! ]]>👋<![CDATA[</h1>
+          <p>Your voice matters. Let's build a better community together.</p>
+          <a href="?id=citizen_complaint_submission" class="cit-hero-btn">
+            <i class="fa fa-paper-plane"></i> Report a New Complaint →
+          </a>
+        </div>
+        <div class="cit-hero-motto">
+          <div class="motto-txt">Clean City...<br/>Happy Citizens...</div>
+        </div>
+      </div>
+
+      <!-- 4 Colored KPI Cards -->
+      <div class="cit-kpi-row">
+        <div class="cit-kpi ck-blue">
+          <div class="ck-icon"><i class="fa fa-file-text"></i></div>
+          <div>
+            <div class="ck-lbl">My Complaints</div>
+            <div class="ck-num">{{data.total}}</div>
+            <a href="?id=my_complaints&filter=all" class="ck-link">View Details →</a>
+          </div>
+        </div>
+        <div class="cit-kpi ck-green">
+          <div class="ck-icon"><i class="fa fa-check-circle"></i></div>
+          <div>
+            <div class="ck-lbl">Resolved Complaints</div>
+            <div class="ck-num">{{data.closed}}</div>
+            <a href="?id=my_complaints&filter=resolved" class="ck-link">View Details →</a>
+          </div>
+        </div>
+        <div class="cit-kpi ck-amber">
+          <div class="ck-icon"><i class="fa fa-clock-o"></i></div>
+          <div>
+            <div class="ck-lbl">In Progress / Open</div>
+            <div class="ck-num">{{data.open}}</div>
+            <a href="?id=my_complaints&filter=open" class="ck-link">View Details →</a>
+          </div>
+        </div>
+        <div class="cit-kpi ck-purple">
+          <div class="ck-icon"><i class="fa fa-star"></i></div>
+          <div>
+            <div class="ck-lbl">Your Satisfaction</div>
+            <div class="ck-num">{{data.csatDisplay}} ★</div>
+            <a href="{{data.latestSurveyUrl}}" class="ck-link">Rate Us →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle 3 Cards -->
+      <div class="cit-grid-3">
+        <!-- Quick Report by Category -->
+        <div class="cit-card">
+          <div class="cit-card-title"><i class="fa fa-bullhorn txt-blue"></i> Quick Report by Category</div>
+          <div class="cit-card-sub">Tap a civic category below to report directly.</div>
+          <div class="cit-cat-tiles">
+            <a href="?id=citizen_complaint_submission&category=Roads" class="cat-tile"><i class="fa fa-road txt-blue"></i><span>Roads</span></a>
+            <a href="?id=citizen_complaint_submission&category=Water%20Supply" class="cat-tile"><i class="fa fa-tint txt-teal"></i><span>Water</span></a>
+            <a href="?id=citizen_complaint_submission&category=Streetlights" class="cat-tile"><i class="fa fa-lightbulb-o txt-amber"></i><span>Lights</span></a>
+            <a href="?id=citizen_complaint_submission&category=Sanitation" class="cat-tile"><i class="fa fa-trash txt-purple"></i><span>Sanitation</span></a>
+            <a href="?id=citizen_complaint_submission&category=Drainage" class="cat-tile"><i class="fa fa-random txt-pink"></i><span>Drainage</span></a>
+          </div>
+        </div>
+
+        <!-- Track Your Complaint -->
+        <div class="cit-card" id="cit-tracker">
+          <div class="cit-card-title"><i class="fa fa-clock-o txt-navy"></i> Track Your Complaint</div>
+          <div class="cit-card-sub">Check the current status of your complaint anytime.</div>
+          <form ng-submit="c.trackComplaint()">
+            <input type="text" class="cit-track-input" ng-model="c.trackInput" placeholder="Enter Complaint ID (e.g. CMPL0001026)" />
+            <button type="submit" class="cit-dark-btn">Track Status</button>
+          </form>
+          <div class="cit-err" ng-if="data.trackError">{{data.trackError}}</div>
+        </div>
+
+        <!-- Need Help Chatbot Card with Support Agent Image -->
+        <div class="cit-card cit-help-card">
+          <div class="cit-help-left">
+            <div class="cit-card-title"><i class="fa fa-comments txt-blue"></i> Virtual Civic Assistant</div>
+            <div class="cit-card-sub">Get guided help to file, track, escalate, or check emergency contacts!</div>
+            <button type="button" class="cit-outline-btn" ng-click="c.openChat()">
+              <i class="fa fa-commenting-o"></i> Chat Now →
+            </button>
+          </div>
+          <img src="x_snc_smart_citi_0.sc_support_agent.jpg" class="help-img" alt="Support Representative" />
+        </div>
+      </div>
+
+      <!-- Bottom 3 Cards -->
+      <div class="cit-grid-3-bot">
+        <!-- Live 4-Step Complaint Status -->
+        <div class="cit-card">
+          <div class="cit-card-head-row">
+            <div class="cit-card-title"><i class="fa fa-tasks txt-blue"></i> Your Complaint Status</div>
+            <span class="cit-badge-num" ng-if="data.tracked">{{data.tracked.number}}</span>
+          </div>
+          <div ng-if="data.tracked">
+            <div class="cit-track-summary">
+              <strong>{{data.tracked.short_description}}</strong>
+              <span>{{data.tracked.category}} • {{data.tracked.department}}</span>
+            </div>
+            <div class="cit-stepper">
+              <div class="step-item done">
+                <div class="step-dot"><i class="fa fa-check"></i></div>
+                <div class="step-lbl">Submitted</div>
+                <div class="step-dt">{{data.tracked.opened}}</div>
+              </div>
+              <div class="step-line" ng-class="{'done': data.tracked.step >= 2}"></div>
+              <div class="step-item" ng-class="{'done': data.tracked.step >= 2}">
+                <div class="step-dot"><i class="fa" ng-class="data.tracked.step >= 2 ? 'fa-check' : 'fa-circle-o'"></i></div>
+                <div class="step-lbl">Assigned</div>
+                <div class="step-dt">{{data.tracked.department}}</div>
+              </div>
+              <div class="step-line" ng-class="{'done': data.tracked.step >= 3}"></div>
+              <div class="step-item" ng-class="{'done': data.tracked.step >= 3}">
+                <div class="step-dot"><i class="fa" ng-class="data.tracked.step >= 3 ? 'fa-check' : 'fa-circle-o'"></i></div>
+                <div class="step-lbl">In Review</div>
+                <div class="step-dt">{{data.tracked.state}}</div>
+              </div>
+              <div class="step-line" ng-class="{'done': data.tracked.step >= 4}"></div>
+              <div class="step-item" ng-class="{'done': data.tracked.step >= 4}">
+                <div class="step-dot"><i class="fa" ng-class="data.tracked.step >= 4 ? 'fa-check' : 'fa-circle-o'"></i></div>
+                <div class="step-lbl">Resolved</div>
+                <div class="step-dt">{{data.tracked.step >= 4 ? 'Completed' : 'Pending'}}</div>
+              </div>
+            </div>
+          </div>
+          <div class="cit-card-sub" ng-if="!data.tracked">Submit your first complaint to track live progress here.</div>
+        </div>
+
+        <!-- Useful Information -->
+        <div class="cit-card">
+          <div class="cit-card-title"><i class="fa fa-lightbulb-o txt-amber"></i> Useful Information</div>
+          <div class="cit-info-list">
+            <a href="?id=citizen_help_center"><span>Frequently Asked Questions</span><i class="fa fa-angle-right"></i></a>
+            <a href="?id=citizen_complaint_submission"><span>Civic Services &amp; Reporting</span><i class="fa fa-angle-right"></i></a>
+            <a href="?id=my_complaints&filter=all"><span>Track Assigned Departments</span><i class="fa fa-angle-right"></i></a>
+            <a href="{{data.latestSurveyUrl}}"><span>Citizen Feedback &amp; Surveys</span><i class="fa fa-angle-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Greener City with Earth Image -->
+        <div class="cit-card cit-green-card">
+          <div class="cit-green-left">
+            <div class="cit-card-title"><i class="fa fa-leaf txt-green"></i> A Greener &amp; Cleaner City</div>
+            <div class="cit-card-sub">Together, we can make our city cleaner, greener and better!</div>
+            <a href="?id=citizen_help_center" class="cit-green-btn">Citizen Help Center →</a>
+          </div>
+          <img src="x_snc_smart_citi_0.sc_green_earth.jpg" class="earth-img" alt="Greener City Earth" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Chat Button -->
+  <button type="button" class="cit-chat-fab" ng-if="!c.chatOpen" ng-click="c.openChat()" title="Open Smart Citizen Assistant">
+    <i class="fa fa-comments"></i> Smart Citizen Assistant
+  </button>
+
+  <!-- Virtual Civic Assistant Drawer -->
+  <div class="cit-chat-box" ng-if="c.chatOpen">
+    <div class="cit-chat-head">
+      <div class="chat-head-left">
+        <div class="chat-avatar"><i class="fa fa-university"></i></div>
+        <div>
+          <div class="chat-title">Smart Citizen Assistant</div>
+          <div class="chat-sub"><span class="online-dot"></span> Online &middot; Civic Support</div>
+        </div>
+      </div>
+      <div class="chat-head-right">
+        <span class="chat-active-pill">Active</span>
+        <button type="button" class="cit-chat-close" ng-click="c.chatOpen = false">&times;</button>
+      </div>
+    </div>
+
+    <div class="cit-chat-msgs">
+      <div class="cit-msg" ng-repeat="m in c.chatMessages track by $index" ng-class="m.from === 'user' ? 'msg-user' : 'msg-bot'">
+        <div class="msg-bubble">
+          <div>{{m.text}}</div>
+          <a ng-if="m.linkUrl" href="{{m.linkUrl}}" class="msg-link">{{m.linkText}} →</a>
+        </div>
+      </div>
+
+      <!-- Welcome Menu Buttons -->
+      <div class="cit-chat-menu" ng-if="c.chatMessages.length <= 1">
+        <button type="button" ng-click="c.askQuick('Register a Complaint')"><i class="fa fa-plus-circle"></i> Register a Complaint</button>
+        <button type="button" ng-click="c.askQuick('Track My Complaint')"><i class="fa fa-search"></i> Track My Complaint</button>
+        <button type="button" ng-click="c.askQuick('Find the Right Department')"><i class="fa fa-sitemap"></i> Find the Right Department</button>
+        <button type="button" ng-click="c.askQuick('Frequently Asked Questions')"><i class="fa fa-question-circle"></i> Frequently Asked Questions</button>
+        <button type="button" ng-click="c.askQuick('Feedback & Escalation')"><i class="fa fa-star"></i> Feedback &amp; Escalation</button>
+        <button type="button" ng-click="c.askQuick('Emergency Guidance')" class="menu-emerg"><i class="fa fa-exclamation-triangle"></i> Emergency Guidance</button>
+      </div>
+    </div>
+
+    <div class="cit-chat-chips" ng-if="c.chatMessages.length > 1">
+      <button type="button" ng-click="c.askQuick('Register a Complaint')">Register</button>
+      <button type="button" ng-click="c.askQuick('Track My Complaint')">Track Status</button>
+      <button type="button" ng-click="c.askQuick('Find the Right Department')">Departments</button>
+      <button type="button" ng-click="c.askQuick('Frequently Asked Questions')">FAQs</button>
+      <button type="button" ng-click="c.askQuick('Emergency Guidance')">Emergency</button>
+    </div>
+
+    <form class="cit-chat-form" ng-submit="c.sendChat()">
+      <input type="text" ng-model="c.chatInput" placeholder="Type your question here..." />
+      <button type="submit"><i class="fa fa-paper-plane"></i></button>
+    </form>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

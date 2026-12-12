@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="6c61cf5bc4b413107f4474df7f5434fc" sys_domain="global" table="sn_complaint_case" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 08:35:42</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>e061039bc4b413107f4474df7f543437</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="sn_complaint_case" name="sn_complaint_case" sys_domain="global" view="0768e107784787107f444c47dad88261">6c61cf5bc4b413107f4474df7f5434fc</sys_ui_form>
+            <sys_ui_section caption="NULL" display_value="" name="sn_complaint_case" sys_domain="global" view="0768e107784787107f444c47dad88261">6c61039bc4b413107f4474df7f543427</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 08:35:42</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 08:35:42</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>2c61039bc4b413107f4474df7f543415</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="sn_complaint_case" name="sn_complaint_case" sys_domain="global" view="0768e107784787107f444c47dad88261">6c61cf5bc4b413107f4474df7f5434fc</sys_ui_form>
+            <sys_ui_section caption="Notes" display_value="Notes" name="sn_complaint_case" sys_domain="global" view="0768e107784787107f444c47dad88261">2061039bc4b413107f4474df7f543400</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 08:35:42</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 08:35:42</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>2061039bc4b413107f4474df7f543442</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="sn_complaint_case" name="sn_complaint_case" sys_domain="global" view="0768e107784787107f444c47dad88261">6c61cf5bc4b413107f4474df7f5434fc</sys_ui_form>
+            <sys_ui_section caption="Resolution Information" display_value="Resolution Information" name="sn_complaint_case" sys_domain="global" view="0768e107784787107f444c47dad88261">e861039bc4b413107f4474df7f543437</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 08:35:42</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 08:35:42</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>6461039bc4b413107f4474df7f543427</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="sn_complaint_case" name="sn_complaint_case" sys_domain="global" view="0768e107784787107f444c47dad88261">6c61cf5bc4b413107f4474df7f5434fc</sys_ui_form>
+            <sys_ui_section caption="Major Case Information" display_value="Major Case Information" name="sn_complaint_case" sys_domain="global" view="0768e107784787107f444c47dad88261">e861039bc4b413107f4474df7f54341f</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 08:35:42</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 08:35:42</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>e061039bc4b413107f4474df7f54341f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="sn_complaint_case" name="sn_complaint_case" sys_domain="global" view="0768e107784787107f444c47dad88261">6c61cf5bc4b413107f4474df7f5434fc</sys_ui_form>
+            <sys_ui_section caption="Related Records" display_value="Related Records" name="sn_complaint_case" sys_domain="global" view="0768e107784787107f444c47dad88261">2461039bc4b413107f4474df7f543416</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 08:35:42</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>sn_complaint_case</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-02 08:35:42</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>6c61cf5bc4b413107f4474df7f5434fc</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>sn_complaint_case</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+            <sys_update_name>sys_ui_form_sections_6c61cf5bc4b413107f4474df7f5434fc</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-02 08:35:42</sys_updated_on>
+            <sys_user/>
+            <view display_value="Major Case" name="major_case">0768e107784787107f444c47dad88261</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>

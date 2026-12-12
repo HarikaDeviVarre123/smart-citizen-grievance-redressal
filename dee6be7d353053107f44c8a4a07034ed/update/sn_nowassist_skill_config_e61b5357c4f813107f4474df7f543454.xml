@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_nowassist_skill_config">
+    <sn_nowassist_skill_config action="INSERT_OR_UPDATE">
+        <active>false</active>
+        <description><![CDATA[
+ <p>Select inputs into case summaries, how to display the summaries, and who can access them in production. When activated, this skill helps your agents gather context faster</p>]]></description>
+        <edited_in_nask>false</edited_in_nask>
+        <in_product_active>false</in_product_active>
+        <in_product_roles>sn_customerservice_agent,sn_customerservice.consumer_agent</in_product_roles>
+        <internal_name>complaint_case_summarization_(copy).e61b5357c4f813107f4474df7f543454</internal_name>
+        <is_template>true</is_template>
+        <name>Complaint case summarization (copy)</name>
+        <nap_skill_applicability display_value="Summarize a record">b11b5f17c4f813107f4474df7f543441</nap_skill_applicability>
+        <order>400</order>
+        <parent display_value="Complaint case summarization">60dc6d0393e57210dda8b4818bba1093</parent>
+        <skill_family display_value="Case">19b20f3f9db47510f87724a2ae804d74</skill_family>
+        <skill_id>ce064fd10127a510f877ab5e150e4896</skill_id>
+        <skill_table>sys_one_extend_capability</skill_table>
+        <state>1</state>
+        <success_message/>
+        <sys_class_name>sn_nowassist_skill_config</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:04</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>e61b5357c4f813107f4474df7f543454</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Complaint case summarization (copy)</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+        <sys_update_name>sn_nowassist_skill_config_e61b5357c4f813107f4474df7f543454</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:08</sys_updated_on>
+    </sn_nowassist_skill_config>
+    <sys_translated_text action="delete_multiple" query="documentkey=e61b5357c4f813107f4474df7f543454"/>
+</record_update>

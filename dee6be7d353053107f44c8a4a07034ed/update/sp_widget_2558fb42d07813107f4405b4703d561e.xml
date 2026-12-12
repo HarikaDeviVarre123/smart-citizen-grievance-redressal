@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.form = {
+    location: '',
+    custom_location: '',
+    short_description: '',
+    description: ''
+  };
+  c.submitting = false;
+
+  if (c.data.locations && c.data.locations.length > 0) {
+    c.form.location = c.data.locations[0].value;
+  }
+
+  c.submitForm = function() {
+    c.data.errorMsg = '';
+    if (!c.form.location) {
+      c.data.errorMsg = 'Please select a Location / City.';
+      return;
+    }
+    if (c.form.location === '__OTHER__' && !(c.form.custom_location || '').trim()) {
+      c.data.errorMsg = 'Please enter your City / Ward / Area.';
+      return;
+    }
+    if (!c.form.short_description || !c.form.description) {
+      c.data.errorMsg = 'Please fill in both Short Description and Detailed Description.';
+      return;
+    }
+    c.submitting = true;
+    c.server.get({
+      action: 'submitComplaint',
+      location: c.form.location,
+      custom_location: c.form.custom_location,
+      short_description: c.form.short_description,
+      description: c.form.description
+    }).then(function(response) {
+      c.submitting = false;
+      c.data.errorMsg = response.data.errorMsg;
+      c.data.createdCase = response.data.createdCase;
+    }, function() {
+      c.submitting = false;
+      c.data.errorMsg = 'Network error while submitting complaint.';
+    });
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.sc-form-wrap { max-width: 780px; margin: 24px auto; padding: 0 16px; font-family: 'Segoe UI', system-ui, sans-serif; color: #0f2942; }&#13;
+.sc-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }&#13;
+.sc-back-link { color: #1d63dc; font-weight: 600; text-decoration: none; font-size: 14px; }&#13;
+.sc-back-link:hover { text-decoration: underline; }&#13;
+.sc-badge-pill { background: #0a2540; color: #fff; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 20px; }&#13;
+.sc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 28px; box-shadow: 0 6px 20px rgba(10, 37, 64, 0.06); }&#13;
+.sc-card-head h2 { margin: 0 0 6px; font-size: 22px; font-weight: 700; color: #0a2540; }&#13;
+.sc-card-head p { margin: 0 0 18px; color: #475569; font-size: 14px; }&#13;
+.sc-cat-tag { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; margin-bottom: 14px; }&#13;
+.sc-field { margin-bottom: 16px; }&#13;
+.sc-field label { display: block; font-size: 13px; font-weight: 600; color: #1e293b; margin-bottom: 6px; }&#13;
+.req { color: #dc2626; }&#13;
+.sc-input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; color: #0f172a; background: #fff; box-sizing: border-box; }&#13;
+.sc-input:focus { outline: none; border-color: #1d63dc; box-shadow: 0 0 0 3px rgba(29, 99, 220, 0.12); }&#13;
+.sc-readonly { background: #f1f5f9; color: #475569; cursor: not-allowed; }&#13;
+.sc-textarea { resize: vertical; min-height: 100px; }&#13;
+.sc-actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }&#13;
+.sc-btn { padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; border: none; }&#13;
+.sc-btn-primary { background: #0a2540; color: #fff; }&#13;
+.sc-btn-primary:hover { background: #1d63dc; color: #fff; }&#13;
+.sc-btn-primary:disabled { opacity: 0.6; cursor: wait; }&#13;
+.sc-btn-outline { background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; }&#13;
+.sc-alert-err { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; font-size: 14px; font-weight: 500; }&#13;
+.sc-success-card { text-align: center; }&#13;
+.sc-success-icon { width: 52px; height: 52px; border-radius: 50%; background: #dcfce7; color: #16a34a; font-size: 26px; font-weight: 700; line-height: 52px; margin: 0 auto 12px; }&#13;
+.sc-sub { color: #475569; font-size: 14px; max-width: 520px; margin: 0 auto 18px; }&#13;
+.sc-summary-box { text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }&#13;
+.sc-summary-box span { display: block; font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: 600; }&#13;
+.sc-summary-box strong { font-size: 14px; color: #0f172a; }&#13;
+.sc-detail-top { display: flex; justify-content: space-between; align-items: center; }&#13;
+.sc-status-pill { background: #e0f2fe; color: #0369a1; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }&#13;
+.sc-detail-title { font-size: 16px; font-weight: 600; color: #1e293b; margin-top: 6px !important; }&#13;
+.sc-desc-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>smart_citizen_sn_form</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+
+}]]></link>
+        <name>Smart Citizen SN Form</name>
+        <option_schema>[&#13;
+  {&#13;
+    "name": "table",&#13;
+    "label": "Table",&#13;
+    "type": "string",&#13;
+    "default_value": "sn_complaint_case"&#13;
+  }&#13;
+]</option_schema>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.isNew = true;
+  data.errorMsg = '';
+  data.createdCase = null;
+  data.caseDetail = null;
+  data.locations = [];
+  data.preCategory = $sp.getParameter('category') || $sp.getParameter('cat') || '';
+
+  var sysId = ($sp.getParameter('sys_id') || '').toString().trim();
+
+  var indianCities = [
+    'Hyderabad', 'Vijayawada', 'Visakhapatnam', 'Tirupati',
+    'Warangal', 'Guntur', 'Bengaluru', 'Chennai',
+    'Mumbai', 'New Delhi', 'Pune', 'Kolkata', 'India', 'Apac'
+  ];
+
+  var seen = {};
+  var i;
+
+  // 1. Add curated Indian cities (link existing cmn_location sys_id if found, else city name)
+  for (i = 0; i < indianCities.length; i++) {
+    var cityName = indianCities[i];
+    var key = cityName.toLowerCase();
+    if (seen[key]) continue;
+    seen[key] = true;
+
+    var existingId = '';
+    var cCheck = new GlideRecord('cmn_location');
+    cCheck.addActiveQuery();
+    cCheck.addQuery('name', cityName);
+    cCheck.setLimit(1);
+    cCheck.query();
+    if (cCheck.next()) {
+      existingId = cCheck.getUniqueValue();
+    }
+    data.locations.push({
+      value: existingId || ('NAME:' + cityName),
+      name: cityName
+    });
+  }
+
+  // 2. Append other clean global locations (skip numbered street addresses)
+  var locGr = new GlideRecord('cmn_location');
+  locGr.addActiveQuery();
+  locGr.orderBy('name');
+  locGr.setLimit(150);
+  locGr.query();
+  while (locGr.next()) {
+    var lName = (locGr.getDisplayValue('name') || '').trim();
+    if (!lName || /^\d/.test(lName)) continue;
+    var lKey = lName.toLowerCase();
+    if (seen[lKey]) continue;
+    seen[lKey] = true;
+    data.locations.push({
+      value: locGr.getUniqueValue(),
+      name: lName
+    });
+  }
+
+  // Handle Submit
+  if (input && input.action === 'submitComplaint') {
+    var shortDesc = (input.short_description || '').toString().trim();
+    var desc = (input.description || '').toString().trim();
+    var locInput = (input.location || '').toString().trim();
+    var customLoc = (input.custom_location || '').toString().trim();
+
+    if (!shortDesc || !desc) {
+      data.errorMsg = 'Please enter both a Complaint Title and Detailed Description.';
+      return;
+    }
+
+    var resolvedLocId = '';
+    var resolvedLocLabel = '';
+
+    if (locInput === '__OTHER__' && customLoc) {
+      resolvedLocLabel = customLoc;
+    } else if (locInput.indexOf('NAME:') === 0) {
+      resolvedLocLabel = locInput.substring(5);
+    } else if (locInput) {
+      resolvedLocId = locInput;
+    }
+
+    // Find or create cmn_location for city/custom location
+    if (!resolvedLocId && resolvedLocLabel) {
+      var fLoc = new GlideRecord('cmn_location');
+      fLoc.addQuery('name', resolvedLocLabel);
+      fLoc.setLimit(1);
+      fLoc.query();
+      if (fLoc.next()) {
+        resolvedLocId = fLoc.getUniqueValue();
+      } else {
+        try {
+          var newLoc = new GlideRecord('cmn_location');
+          newLoc.initialize();
+          newLoc.setValue('name', resolvedLocLabel);
+          newLoc.setValue('country', 'India');
+          var createdLocId = newLoc.insert();
+          if (createdLocId) {
+            resolvedLocId = createdLocId;
+          }
+        } catch (locErr) {
+          // Cross-scope insert fallback handled below
+        }
+      }
+      if (!resolvedLocId) {
+        desc = '[Location: ' + resolvedLocLabel + ']\n' + desc;
+      }
+    }
+
+    try {
+      var c = new GlideRecord('sn_complaint_case');
+      c.initialize();
+      c.setValue('opened_by', gs.getUserID());
+      c.setValue('channel', 'web');
+      c.setValue('complaint_type', '2');
+      if (resolvedLocId) {
+        c.setValue('location', resolvedLocId);
+      }
+      c.setValue('short_description', shortDesc);
+      c.setValue('description', desc);
+      var newId = c.insert();
+
+      if (newId) {
+        var check = new GlideRecord('sn_complaint_case');
+        if (check.get(newId)) {
+          data.createdCase = {
+            sys_id: newId,
+            number: check.getValue('number'),
+            short_description: check.getDisplayValue('short_description'),
+            location: check.getDisplayValue('location') || resolvedLocLabel || '-',
+            state: check.getDisplayValue('state'),
+            category: check.getDisplayValue('category') || 'Classifying via Now Assist...',
+            department: check.getValue('x_snc_smart_citi_0_ai_department') || check.getDisplayValue('assignment_group') || 'Auto-assigning via Now Assist...'
+          };
+        } else {
+          data.createdCase = { sys_id: newId, number: 'Submitted', location: resolvedLocLabel || '-' };
+        }
+      } else {
+        data.errorMsg = 'Could not save complaint record. Please verify cross-scope Create access on sn_complaint_case.';
+      }
+    } catch (e) {
+      data.errorMsg = 'Submission error: ' + e.message;
+    }
+    return;
+  }
+
+  // View existing complaint details
+  if (sysId && sysId !== '-1') {
+    data.isNew = false;
+    var viewGr = new GlideRecord('sn_complaint_case');
+    if (viewGr.get(sysId)) {
+      var isOwner = (viewGr.getValue('opened_by') == gs.getUserID());
+      var isStaff = gs.hasRole('admin') || gs.hasRole('sn_customerservice_agent');
+      if (isOwner || isStaff) {
+        data.caseDetail = {
+          sys_id: viewGr.getUniqueValue(),
+          number: viewGr.getValue('number'),
+          short_description: viewGr.getDisplayValue('short_description'),
+          description: viewGr.getDisplayValue('description'),
+          state: viewGr.getDisplayValue('state'),
+          priority: viewGr.getDisplayValue('priority'),
+          category: viewGr.getDisplayValue('category') || 'Pending AI Classification',
+          department: viewGr.getDisplayValue('assignment_group') || viewGr.getValue('x_snc_smart_citi_0_ai_department') || 'Pending Assignment',
+          location: viewGr.getDisplayValue('location') || '-',
+          opened_by: viewGr.getDisplayValue('opened_by'),
+          opened_at: viewGr.getDisplayValue('opened_at') || viewGr.getDisplayValue('sys_created_on'),
+          resolution_notes: viewGr.getDisplayValue('close_notes') || ''
+        };
+      } else {
+        data.errorMsg = 'You can only view complaints that you submitted.';
+      }
+    } else {
+      data.errorMsg = 'Complaint record not found.';
+    }
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-28 15:23:24</sys_created_on>
+        <sys_id>2558fb42d07813107f4405b4703d561e</sys_id>
+        <sys_mod_count>16</sys_mod_count>
+        <sys_name>Smart Citizen SN Form</sys_name>
+        <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+        <sys_update_name>sp_widget_2558fb42d07813107f4405b4703d561e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 02:31:08</sys_updated_on>
+        <template><![CDATA[<div class="sc-form-wrap">
+  <div class="sc-top-bar">
+    <a href="?id=citizen_home" class="sc-back-link">&larr; Back to Citizen Home</a>
+    <span class="sc-badge-pill">Smart Citizen Grievance Portal</span>
+  </div>
+
+  <!-- Error Alert -->
+  <div class="sc-alert sc-alert-err" ng-if="c.data.errorMsg">
+    {{c.data.errorMsg}}
+  </div>
+
+  <!-- Success Screen after Submission -->
+  <div class="sc-card sc-success-card" ng-if="c.data.createdCase">
+    <div class="sc-success-icon">&#10004;</div>
+    <h2>Complaint Submitted Successfully!</h2>
+    <p class="sc-sub">Your grievance has been logged and sent to Now Assist AI for instant classification &amp; department routing.</p>
+    <div class="sc-summary-box">
+      <div><span>Complaint ID</span><strong>{{c.data.createdCase.number}}</strong></div>
+      <div><span>Issue</span><strong>{{c.data.createdCase.short_description}}</strong></div>
+      <div><span>Location</span><strong>{{c.data.createdCase.location}}</strong></div>
+      <div><span>Category</span><strong>{{c.data.createdCase.category}}</strong></div>
+      <div><span>Department</span><strong>{{c.data.createdCase.department}}</strong></div>
+      <div><span>Status</span><strong>{{c.data.createdCase.state}}</strong></div>
+    </div>
+    <div class="sc-actions">
+      <a href="?id=citizen_home" class="sc-btn sc-btn-primary">Go to Citizen Home &rarr;</a>
+      <a href="?id=citizen_complaint_submission" class="sc-btn sc-btn-outline" ng-click="c.data.createdCase=null; c.form.short_description=''; c.form.description=''; c.form.custom_location='';">Submit Another</a>
+    </div>
+  </div>
+
+  <!-- New Complaint Form -->
+  <div class="sc-card" ng-if="c.data.isNew && !c.data.createdCase">
+    <div class="sc-card-head">
+      <h2>Report a Civic Grievance</h2>
+      <p>Describe your issue below. Our <strong>Now Assist AI</strong> automatically classifies and routes it to the right municipal department.</p>
+      <span class="sc-cat-tag" ng-if="c.data.preCategory">Selected Topic: {{c.data.preCategory}}</span>
+    </div>
+
+    <form ng-submit="c.submitForm()" novalidate>
+      <div class="sc-field">
+        <label>Complaint Type</label>
+        <input type="text" class="sc-input sc-readonly" value="Location (Civic Issue)" readonly />
+      </div>
+
+      <div class="sc-field">
+        <label for="scLoc">Location / City <span class="req">*</span></label>
+        <select id="scLoc" class="sc-input" ng-model="c.form.location">
+          <option value="">-- Select City / Location --</option>
+          <option ng-repeat="loc in c.data.locations" value="{{loc.value}}">{{loc.name}}</option>
+          <option value="__OTHER__">+ Other (Enter Custom City / Area)</option>
+        </select>
+      </div>
+
+      <div class="sc-field" ng-if="c.form.location === '__OTHER__'">
+        <label for="scCustomLoc">Enter Your City / Ward / Area <span class="req">*</span></label>
+        <input id="scCustomLoc" type="text" class="sc-input" ng-model="c.form.custom_location"
+               placeholder="e.g., Kukatpally Ward 12, Hyderabad" maxlength="100" />
+      </div>
+
+      <div class="sc-field">
+        <label for="scShort">Complaint Title (Short Description) <span class="req">*</span></label>
+        <input id="scShort" type="text" class="sc-input" ng-model="c.form.short_description"
+               placeholder="e.g., Broken streetlights near Gandhi Park West Gate" maxlength="160" required />
+      </div>
+
+      <div class="sc-field">
+        <label for="scDesc">Detailed Description <span class="req">*</span></label>
+        <textarea id="scDesc" class="sc-input sc-textarea" rows="4" ng-model="c.form.description"
+                  placeholder="Describe the exact street, landmark, duration, and impact..." required></textarea>
+      </div>
+
+      <div class="sc-actions">
+        <button type="submit" class="sc-btn sc-btn-primary" ng-disabled="c.submitting">
+          {{c.submitting ? 'Submitting & Classifying...' : 'Submit Complaint &rarr;'}}
+        </button>
+        <a href="?id=citizen_home" class="sc-btn sc-btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- View Existing Complaint Details -->
+  <div class="sc-card" ng-if="!c.data.isNew && c.data.caseDetail">
+    <div class="sc-card-head">
+      <div class="sc-detail-top">
+        <h2>{{c.data.caseDetail.number}}</h2>
+        <span class="sc-status-pill">{{c.data.caseDetail.state}}</span>
+      </div>
+      <p class="sc-detail-title">{{c.data.caseDetail.short_description}}</p>
+    </div>
+    <div class="sc-summary-box">
+      <div><span>Opened By</span><strong>{{c.data.caseDetail.opened_by}}</strong></div>
+      <div><span>Category</span><strong>{{c.data.caseDetail.category}}</strong></div>
+      <div><span>Assigned Department</span><strong>{{c.data.caseDetail.department}}</strong></div>
+      <div><span>Priority</span><strong>{{c.data.caseDetail.priority}}</strong></div>
+      <div><span>Location</span><strong>{{c.data.caseDetail.location}}</strong></div>
+      <div><span>Submitted On</span><strong>{{c.data.caseDetail.opened_at}}</strong></div>
+    </div>
+    <div class="sc-field" style="margin-top:16px;">
+      <label>Description</label>
+      <div class="sc-desc-box">{{c.data.caseDetail.description || 'No additional description provided.'}}</div>
+    </div>
+    <div class="sc-field" ng-if="c.data.caseDetail.resolution_notes">
+      <label>Resolution Notes</label>
+      <div class="sc-desc-box">{{c.data.caseDetail.resolution_notes}}</div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

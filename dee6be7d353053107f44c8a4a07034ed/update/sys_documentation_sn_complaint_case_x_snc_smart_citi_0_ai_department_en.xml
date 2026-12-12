@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="x_snc_smart_citi_0_ai_department" label="AI Department" language="en" table="sn_complaint_case">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>x_snc_smart_citi_0_ai_department</element>
+            <help/>
+            <hint/>
+            <label>AI Department</label>
+            <language>en</language>
+            <name>sn_complaint_case</name>
+            <plural>AI Departments</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-11-30 06:35:10</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>AI Department</sys_name>
+            <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+            <sys_update_name>sys_documentation_sn_complaint_case_x_snc_smart_citi_0_ai_department_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-11-30 06:35:10</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

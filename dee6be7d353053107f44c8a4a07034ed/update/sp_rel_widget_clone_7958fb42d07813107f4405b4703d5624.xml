@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_rel_widget_clone">
+    <sp_rel_widget_clone action="INSERT_OR_UPDATE">
+        <child display_value="Smart Citizen SN Form">2558fb42d07813107f4405b4703d561e</child>
+        <cloned>2026-11-28 15:23:24</cloned>
+        <last_validated>2026-11-28 15:23:24</last_validated>
+        <parent display_value="SN Form">416b19069345220064f572edb67ffb79</parent>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;sp_widget&gt;&lt;category/&gt;&lt;client_script&gt;&lt;![CDATA[function($scope, $rootScope) {
+	/* widget controller */
+	var c = this;
+	$scope.cancel = function(){
+		$rootScope.$broadcast('pps.dismiss.modal');
+	};
+}]]&gt;&lt;/client_script&gt;&lt;controller_as&gt;c&lt;/controller_as&gt;&lt;css&gt;.form-container {&amp;#13;
+  height: calc(100vh - 70px);&amp;#13;
+  width: 100%;&amp;#13;
+  &amp;#13;
+  iframe{&amp;#13;
+    border: none;&amp;#13;
+  }&amp;#13;
+  .modal-title{&amp;#13;
+    font-size: 18px;&amp;#13;
+  }&amp;#13;
+}&amp;#13;
+.form-container .form {&amp;#13;
+  width: 100%;&amp;#13;
+}&lt;/css&gt;&lt;data_table&gt;sp_instance&lt;/data_table&gt;&lt;demo_data/&gt;&lt;description/&gt;&lt;docs/&gt;&lt;field_list/&gt;&lt;has_preview&gt;false&lt;/has_preview&gt;&lt;id&gt;pps-sn-form&lt;/id&gt;&lt;internal&gt;false&lt;/internal&gt;&lt;link&gt;&lt;![CDATA[function(scope, element, attr){
+	var $rootScope = $injector.get('$rootScope');
+	if (!scope.data)
+		return;
+	
+	var iframe = element.find('iframe')[0];
+	
+	iframe.onload = function() {
+		var location = iframe.contentDocument.location;
+		
+		if (location.pathname &amp;&amp; location.pathname === '/'+ scope.data.gotoUrl) {
+			$rootScope.$broadcast('pps.close.modal', true);
+			return false;
+		}
+	};
+}]]&gt;&lt;/link&gt;&lt;name&gt;SN Form&lt;/name&gt;&lt;option_schema/&gt;&lt;public&gt;false&lt;/public&gt;&lt;roles/&gt;&lt;script&gt;&lt;![CDATA[(function() {
+	
+	var table = options.table || input.table;
+	var sysId = options.sysId || input.sysId;
+	var view = options.view || input.view;
+	data.gotoUrl = options.gotoUrl || input.gotoUrl;
+	data.title = options.title || input.title;
+	data.queryParams = options.queryParams || input.queryParams;
+	var formUrl = "/" + table + ".do?sysparm_clear_stack=true";
+	if (sysId)
+		formUrl += "&amp;sys_id=" + sysId;
+	if (view)
+		formUrl += "&amp;sysparm_view=" + view;
+	if(data.queryParams)
+		formUrl += '&amp;sysparm_query=' + data.queryParams;
+	if(data.title)
+		formUrl += "&amp;sysparm_titleless=true";
+	if (data.gotoUrl)
+		formUrl += "&amp;sysparm_goto_url=" + data.gotoUrl;
+	data.url = formUrl;
+
+})();]]&gt;&lt;/script&gt;&lt;servicenow&gt;false&lt;/servicenow&gt;&lt;sys_class_name&gt;sp_widget&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2016-08-06 14:44:27&lt;/sys_created_on&gt;&lt;sys_id&gt;416b19069345220064f572edb67ffb79&lt;/sys_id&gt;&lt;sys_mod_count&gt;28&lt;/sys_mod_count&gt;&lt;sys_name&gt;SN Form&lt;/sys_name&gt;&lt;sys_package display_value="Project Portfolio Suite Portal Commons" source="com.snc.pps_portal_common"&gt;c444c332784703107f444c47dad882ea&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_widget_416b19069345220064f572edb67ffb79&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2017-02-02 06:58:35&lt;/sys_updated_on&gt;&lt;template&gt;&lt;![CDATA[&lt;div class="form-container flex-column"&gt;
+  &lt;div class="modal-header" ng-if="data.title"&gt;
+    &lt;span class="modal-title" id="modal-title"&gt;{{::data.title}}&lt;/span&gt;
+    &lt;button type="button" class="btn icon-cross close pull-right" aria-label="${Close}" ng-click="cancel()"&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;iframe class="form flex-grow" src="about:blank" ng-src="{{data.url}}"&gt;&lt;/iframe&gt;
+&lt;/div&gt;]]&gt;&lt;/template&gt;&lt;/sp_widget&gt;</payload>
+        <sys_class_name>sp_rel_widget_clone</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-28 15:23:24</sys_created_on>
+        <sys_id>7958fb42d07813107f4405b4703d5624</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>2558fb42d07813107f4405b4703d561e</sys_name>
+        <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+        <sys_update_name>sp_rel_widget_clone_7958fb42d07813107f4405b4703d5624</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-28 15:23:24</sys_updated_on>
+    </sp_rel_widget_clone>
+</record_update>

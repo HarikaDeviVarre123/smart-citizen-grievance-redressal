@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_agent_access_role_mapping">
+    <sys_agent_access_role_mapping action="INSERT_OR_UPDATE">
+        <agent_access_config display_value="Smart Citizen Complaint Classifier">00462253c4f013107f4474df7f543404</agent_access_config>
+        <role display_value="sn_customerservice_agent" name="sn_customerservice_agent">3120f52cc312310015519f2974d3ae83</role>
+        <sys_class_name>sys_agent_access_role_mapping</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 06:37:10</sys_created_on>
+        <sys_id>58462253c4f013107f4474df7f54344d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Smart Citizen Complaint Classifier.sn_customerservice_agent</sys_name>
+        <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+        <sys_update_name>sys_agent_access_role_mapping_58462253c4f013107f4474df7f54344d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 06:37:10</sys_updated_on>
+    </sys_agent_access_role_mapping>
+</record_update>

@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_nowassist_skill_config_var_set">
+    <sn_nowassist_skill_config_var_set action="INSERT_OR_UPDATE">
+        <config_type display_value="Record Summarize Template">aa67a3fd1b743110f9ddb888cc4bcb99</config_type>
+        <description>View all input tables and fields being used to define the prompt that will determine where to pull data from.</description>
+        <hide_step>false</hide_step>
+        <name>Choose input</name>
+        <order>200</order>
+        <parent/>
+        <screen_id/>
+        <screen_table>sys_ux_macroponent</screen_table>
+        <skill_config display_value="Complaint case summarization (copy)">e61b5357c4f813107f4474df7f543454</skill_config>
+        <sys_class_name>sn_nowassist_skill_config_var_set</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:05</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>b21b5357c4f813107f4474df7f5434a8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Choose input</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+        <sys_update_name>sn_nowassist_skill_config_var_set_b21b5357c4f813107f4474df7f5434a8</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:05</sys_updated_on>
+        <title>View input data</title>
+        <vars/>
+    </sn_nowassist_skill_config_var_set>
+    <sys_translated_text action="delete_multiple" query="documentkey=b21b5357c4f813107f4474df7f5434a8"/>
+    <sys_variable_value action="delete_multiple" query="document_key=b21b5357c4f813107f4474df7f5434a8"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sn_nowassist_skill_config_var_set</document>
+        <document_key>b21b5357c4f813107f4474df7f5434a8</document_key>
+        <order>160</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:05</sys_created_on>
+        <sys_id>3e1b5357c4f813107f4474df7f5434a8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:05</sys_updated_on>
+        <value/>
+        <variable display_value="Recursive config filters">9bf307951b27351084278596dc4bcbc7</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sn_nowassist_skill_config_var_set</document>
+        <document_key>b21b5357c4f813107f4474df7f5434a8</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:05</sys_created_on>
+        <sys_id>321b5357c4f813107f4474df7f5434a9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:05</sys_updated_on>
+        <value>1</value>
+        <variable display_value="Include Emails">90fe3a34a3a402107458f3ed341e61c7</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sn_nowassist_skill_config_var_set</document>
+        <document_key>b21b5357c4f813107f4474df7f5434a8</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:05</sys_created_on>
+        <sys_id>361b5357c4f813107f4474df7f5434a9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:05</sys_updated_on>
+        <value>0</value>
+        <variable display_value="Include AI Updates">a81c94222bff321075b6f4cd6e91bfe3</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sn_nowassist_skill_config_var_set</document>
+        <document_key>b21b5357c4f813107f4474df7f5434a8</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:05</sys_created_on>
+        <sys_id>3a1b5357c4f813107f4474df7f5434a9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:05</sys_updated_on>
+        <value>0</value>
+        <variable display_value="Enable Attachment Summarization">51a584403b00621030df459693e45a52</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sn_nowassist_skill_config_var_set</document>
+        <document_key>b21b5357c4f813107f4474df7f5434a8</document_key>
+        <order>30</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:05</sys_created_on>
+        <sys_id>3e1b5357c4f813107f4474df7f5434a9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:05</sys_updated_on>
+        <value>description,short_description,state,work_notes,comments</value>
+        <variable display_value="Input fields">04a7e7fd1b743110f9ddb888cc4bcbe2</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sn_nowassist_skill_config_var_set</document>
+        <document_key>b21b5357c4f813107f4474df7f5434a8</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:05</sys_created_on>
+        <sys_id>321b5357c4f813107f4474df7f5434aa</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:05</sys_updated_on>
+        <value/>
+        <variable display_value="Relationships Configuration">40f56fd193a412107b8e7cf54489189b</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sn_nowassist_skill_config_var_set</document>
+        <document_key>b21b5357c4f813107f4474df7f5434a8</document_key>
+        <order>50</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:05</sys_created_on>
+        <sys_id>361b5357c4f813107f4474df7f5434aa</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:05</sys_updated_on>
+        <value>work_notes</value>
+        <variable display_value="Summary output field">d4578e061b707110f9ddb888cc4bcb26</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sn_nowassist_skill_config_var_set</document>
+        <document_key>b21b5357c4f813107f4474df7f5434a8</document_key>
+        <order>10</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:05</sys_created_on>
+        <sys_id>3a1b5357c4f813107f4474df7f5434aa</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:05</sys_updated_on>
+        <value>sn_complaint_case</value>
+        <variable display_value="Input table">ee7727fd1b743110f9ddb888cc4bcb57</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sn_nowassist_skill_config_var_set</document>
+        <document_key>b21b5357c4f813107f4474df7f5434a8</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:05</sys_created_on>
+        <sys_id>3e1b5357c4f813107f4474df7f5434aa</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:05</sys_updated_on>
+        <value/>
+        <variable display_value="Related lists configuration">a8f6720c9771b1507cba7e0e6253afbc</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sn_nowassist_skill_config_var_set</document>
+        <document_key>b21b5357c4f813107f4474df7f5434a8</document_key>
+        <order>20</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:05</sys_created_on>
+        <sys_id>321b5357c4f813107f4474df7f5434ab</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:05</sys_updated_on>
+        <value/>
+        <variable display_value="Condition">cbd7affd1b743110f9ddb888cc4bcb6d</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sn_nowassist_skill_config_var_set</document>
+        <document_key>b21b5357c4f813107f4474df7f5434a8</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:05</sys_created_on>
+        <sys_id>361b5357c4f813107f4474df7f5434ab</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:05</sys_updated_on>
+        <value/>
+        <variable display_value="Mandatory headers">3d577f6993c90210aa5730f16489182c</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sn_nowassist_skill_config_var_set</document>
+        <document_key>b21b5357c4f813107f4474df7f5434a8</document_key>
+        <order>150</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:05</sys_created_on>
+        <sys_id>3a1b5357c4f813107f4474df7f5434ab</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:05</sys_updated_on>
+        <value>0</value>
+        <variable display_value="Enable recursive execution">0ec3cf551b27351084278596dc4bcbb3</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sn_nowassist_skill_config_var_set</document>
+        <document_key>b21b5357c4f813107f4474df7f5434a8</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:05</sys_created_on>
+        <sys_id>3e1b5357c4f813107f4474df7f5434ab</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:05</sys_updated_on>
+        <value/>
+        <variable display_value="Selected headers">20377b6993c90210aa5730f16489189d</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sn_nowassist_skill_config_var_set</document>
+        <document_key>b21b5357c4f813107f4474df7f5434a8</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:05</sys_created_on>
+        <sys_id>321b5357c4f813107f4474df7f5434ac</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:05</sys_updated_on>
+        <value>0</value>
+        <variable display_value="Show Citations">4ee99ab3533db21060e19d0b70f7b43d</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sn_nowassist_skill_config_var_set</document>
+        <document_key>b21b5357c4f813107f4474df7f5434a8</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:05</sys_created_on>
+        <sys_id>361b5357c4f813107f4474df7f5434ac</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:05</sys_updated_on>
+        <value/>
+        <variable display_value="Definition filters">6d85ff11977971107cba7e0e6253afc1</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sn_nowassist_skill_config_var_set</document>
+        <document_key>b21b5357c4f813107f4474df7f5434a8</document_key>
+        <order>40</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:05</sys_created_on>
+        <sys_id>3a1b5357c4f813107f4474df7f5434ac</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:05</sys_updated_on>
+        <value/>
+        <variable display_value="Prompt filter">6c18e3311bb43110f9ddb888cc4bcb63</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sn_nowassist_skill_config_var_set</document>
+        <document_key>b21b5357c4f813107f4474df7f5434a8</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:05</sys_created_on>
+        <sys_id>3e1b5357c4f813107f4474df7f5434ac</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:28:05</sys_updated_on>
+        <value>{"description":"Description of case, provides detailed info about the case","short_description":"Short description of case, provides quick info about the case","work_notes":"Internal triaging notes","comments":"Notes shared with requester","state":"State of the case"}</value>
+        <variable display_value="Input Field Description">8b9891e443f886106b5f90cfd7b8f2f6</variable>
+    </sys_variable_value>
+</record_update>

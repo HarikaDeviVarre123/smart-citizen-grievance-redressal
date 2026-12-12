@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_gen_ai_skill_applicability">
+    <sys_gen_ai_skill_applicability action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <condition/>
+        <condition_mode>advanced</condition_mode>
+        <condition_script><![CDATA[(function executeCondition(/* glide record */ current) {   
+return true;
+})(current);]]></condition_script>
+        <context_profile/>
+        <provenance>none</provenance>
+        <roles>sn_customerservice_agent,sn_customerservice.consumer_agent</roles>
+        <skill_id display_value="Summarize a record">2fa9662a1bb83110f9ddb888cc4bcbab</skill_id>
+        <sys_class_name>sys_gen_ai_skill_applicability</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 10:28:01</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>b11b5f17c4f813107f4474df7f543441</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>2fa9662a1bb83110f9ddb888cc4bcbab</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+        <sys_update_name>sys_gen_ai_skill_applicability_b11b5f17c4f813107f4474df7f543441</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 10:36:51</sys_updated_on>
+    </sys_gen_ai_skill_applicability>
+</record_update>

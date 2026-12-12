@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.tab = 'pending';
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.sc-fb-wrap { max-width: 960px; margin: 24px auto; padding: 0 16px; font-family: 'Segoe UI', system-ui, sans-serif; color: #0f2942; }&#13;
+.sc-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }&#13;
+.sc-back-link { color: #1d63dc; font-weight: 600; text-decoration: none; font-size: 14px; }&#13;
+.sc-back-link:hover { text-decoration: underline; }&#13;
+.sc-badge-pill { background: #0a2540; color: #fff; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 20px; }&#13;
+.sc-panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; box-shadow: 0 6px 20px rgba(10, 37, 64, 0.06); }&#13;
+.sc-panel-head h2 { margin: 0 0 4px; font-size: 22px; font-weight: 700; color: #0a2540; }&#13;
+.sc-panel-head p { margin: 0 0 18px; font-size: 14px; color: #64748b; }&#13;
+.sc-tabs { display: flex; gap: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 18px; }&#13;
+.sc-tab { background: #f8fafc; border: 1px solid #e2e8f0; color: #334155; padding: 8px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }&#13;
+.sc-tab.active { background: #0a2540; color: #fff; border-color: #0a2540; }&#13;
+.sc-cnt { padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 700; }&#13;
+.sc-cnt-warn { background: #fef3c7; color: #b45309; }&#13;
+.sc-cnt-ok { background: #dcfce7; color: #15803d; }&#13;
+.sc-empty { text-align: center; padding: 32px; color: #64748b; font-size: 14px; }&#13;
+.sc-fb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }&#13;
+.sc-fb-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; }&#13;
+.sc-fb-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }&#13;
+.sc-fb-case { font-weight: 700; font-size: 13px; color: #1d63dc; background: #e0f2fe; padding: 3px 10px; border-radius: 6px; }&#13;
+.sc-pill { padding: 3px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 700; }&#13;
+.sc-pill-open { background: #fef3c7; color: #b45309; }&#13;
+.sc-pill-closed { background: #dcfce7; color: #15803d; }&#13;
+.sc-fb-card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: #0a2540; }&#13;
+.sc-fb-desc { margin: 0 0 10px; font-size: 13px; color: #475569; }&#13;
+.sc-fb-meta { font-size: 12px; color: #64748b; margin-bottom: 14px; }&#13;
+.sc-fb-btn { display: inline-block; background: #0a2540; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 9px 14px; border-radius: 8px; text-align: center; }&#13;
+.sc-fb-btn:hover { background: #1d63dc; color: #fff; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>smart_citizen_feedback</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Smart Citizen Feedback</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.pending = [];
+  data.completed = [];
+
+  var gr = new GlideRecord('asmt_assessment_instance');
+  gr.addQuery('user', gs.getUserID());
+  gr.orderByDesc('sys_created_on');
+  gr.setLimit(50);
+  gr.query();
+
+  while (gr.next()) {
+    var st = (gr.getValue('state') || '').toString();
+    var taskNum = gr.getDisplayValue('task_id') || '';
+    var taskDesc = '';
+    var taskId = gr.getValue('task_id');
+    if (taskId) {
+      var tGr = new GlideRecord('sn_complaint_case');
+      if (tGr.get(taskId)) {
+        taskDesc = tGr.getDisplayValue('short_description') || '';
+      }
+    }
+
+    var item = {
+      sys_id: gr.getUniqueValue(),
+      metric_name: gr.getDisplayValue('metric_type') || 'Customer Satisfaction Survey',
+      state_label: gr.getDisplayValue('state') || st,
+      due_date: (gr.getDisplayValue('due_date') || '').split(' ')[0],
+      taken_on: (gr.getDisplayValue('taken_on') || '').split(' ')[0],
+      case_number: taskNum,
+      case_desc: taskDesc
+    };
+
+    if (st === 'complete') {
+      data.completed.push(item);
+    } else if (st === 'ready' || st === 'wip') {
+      data.pending.push(item);
+    }
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 03:05:40</sys_created_on>
+        <sys_id>2dc83521488113107f44b8db2c552728</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Smart Citizen Feedback</sys_name>
+        <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+        <sys_update_name>sp_widget_2dc83521488113107f44b8db2c552728</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:14:59</sys_updated_on>
+        <template><![CDATA[<div class="sc-fb-wrap">
+  <div class="sc-top-bar">
+    <a href="?id=citizen_home" class="sc-back-link">&larr; Back to Citizen Home</a>
+    <span class="sc-badge-pill">Citizen Feedback &amp; Surveys</span>
+  </div>
+
+  <div class="sc-panel">
+    <div class="sc-panel-head">
+      <h2>Your Feedback Matters</h2>
+      <p>Please share your rating for your most recently resolved civic complaint.</p>
+    </div>
+
+    <div class="sc-tabs">
+      <button type="button" class="sc-tab" ng-class="{'active': c.tab === 'pending'}" ng-click="c.tab = 'pending'">
+        Current Survey <span class="sc-cnt sc-cnt-warn">{{c.data.pending.length > 0 ? 1 : 0}}</span>
+      </button>
+      <button type="button" class="sc-tab" ng-class="{'active': c.tab === 'completed'}" ng-click="c.tab = 'completed'">
+        Completed <span class="sc-cnt sc-cnt-ok">{{c.data.completed.length}}</span>
+      </button>
+    </div>
+
+    <!-- Pending: Show ONLY Latest 1 Complaint Survey -->
+    <div ng-if="c.tab === 'pending'">
+      <div class="sc-empty" ng-if="c.data.pending.length === 0">
+        No pending feedback right now. A survey appears automatically when your complaint is Closed!
+      </div>
+
+      <div ng-if="c.data.pending.length > 0" style="max-width: 520px;">
+        <div class="sc-fb-card">
+          <div class="sc-fb-top">
+            <span class="sc-fb-case">{{c.data.pending[0].case_number || 'Survey'}}</span>
+            <span class="sc-pill sc-pill-open">{{c.data.pending[0].state_label}}</span>
+          </div>
+          <h3>{{c.data.pending[0].metric_name}}</h3>
+          <p class="sc-fb-desc" ng-if="c.data.pending[0].case_desc">{{c.data.pending[0].case_desc}}</p>
+          <div class="sc-fb-meta">
+            <span>Due Date: {{c.data.pending[0].due_date || 'N/A'}}</span>
+          </div>
+          <div class="sc-fb-actions">
+            <a href="?id=take_survey&instance_id={{c.data.pending[0].sys_id}}" class="sc-fb-btn">Fill Feedback Form &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div ng-if="c.data.pending.length > 1" style="margin-top: 16px;">
+        <button type="button" ng-click="showOlder = !showOlder"
+                style="background:none;border:none;color:#1d63dc;font-size:13px;font-weight:600;cursor:pointer;padding:0;">
+          {{showOlder ? 'Hide earlier surveys' : '+ Show ' + (c.data.pending.length - 1) + ' earlier pending survey(s)'}}
+        </button>
+        <div class="sc-fb-grid" ng-if="showOlder" style="margin-top: 12px;">
+          <div class="sc-fb-card" ng-repeat="s in c.data.pending track by s.sys_id" ng-if="!$first">
+            <div class="sc-fb-top">
+              <span class="sc-fb-case">{{s.case_number || 'Survey'}}</span>
+              <span class="sc-pill sc-pill-open">{{s.state_label}}</span>
+            </div>
+            <h3>{{s.metric_name}}</h3>
+            <p class="sc-fb-desc" ng-if="s.case_desc">{{s.case_desc}}</p>
+            <div class="sc-fb-actions">
+              <a href="?id=take_survey&instance_id={{s.sys_id}}" class="sc-fb-btn">Fill Feedback Form &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Completed Surveys -->
+    <div ng-if="c.tab === 'completed'">
+      <div class="sc-empty" ng-if="c.data.completed.length === 0">
+        You haven't completed any feedback surveys yet.
+      </div>
+      <div class="sc-fb-grid" ng-if="c.data.completed.length > 0">
+        <div class="sc-fb-card" ng-repeat="s in c.data.completed track by s.sys_id">
+          <div class="sc-fb-top">
+            <span class="sc-fb-case">{{s.case_number || 'Survey'}}</span>
+            <span class="sc-pill sc-pill-closed">{{s.state_label}}</span>
+          </div>
+          <h3>{{s.metric_name}}</h3>
+          <p class="sc-fb-desc" ng-if="s.case_desc">{{s.case_desc}}</p>
+          <div class="sc-fb-meta">
+            <span>Submitted On: {{s.taken_on || s.due_date}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

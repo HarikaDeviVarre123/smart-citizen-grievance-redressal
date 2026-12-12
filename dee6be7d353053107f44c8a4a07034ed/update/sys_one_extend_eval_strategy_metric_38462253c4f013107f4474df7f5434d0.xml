@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_one_extend_eval_strategy_metric">
+    <sys_one_extend_eval_strategy_metric action="INSERT_OR_UPDATE">
+        <active>false</active>
+        <definition display_value="Correctness Metric (Now LLM)">cbf929b27fe242100a03b6257d866548</definition>
+        <eval_strategy display_value="Default">3736ee13c4f013107f4474df7f5434f2</eval_strategy>
+        <gen_ai_config display_value="OneExtend Capability Definition: Correctness Metric (Now LLM)">c834087d7f5202100a03b6257d866503</gen_ai_config>
+        <metric_name>Correctness Metric</metric_name>
+        <sys_class_name>sys_one_extend_eval_strategy_metric</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2026-12-02 06:37:12</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>38462253c4f013107f4474df7f5434d0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Correctness Metric</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+        <sys_update_name>sys_one_extend_eval_strategy_metric_38462253c4f013107f4474df7f5434d0</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-02 06:37:12</sys_updated_on>
+    </sys_one_extend_eval_strategy_metric>
+</record_update>

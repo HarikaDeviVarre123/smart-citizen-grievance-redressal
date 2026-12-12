@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 06:42:44</sys_created_on>
+        <sys_id>bd872217c4f013107f4474df7f5434fd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>smart_citizen_complaint_classifier.9736ee13c4f013107f4474df7f54348a.snc_internal</sys_name>
+        <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+        <sys_security_acl display_value="smart_citizen_complaint_classifier.9736ee13c4f013107f4474df7f54348a">a736ee13c4f013107f4474df7f543498</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_bd872217c4f013107f4474df7f5434fd</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 06:42:44</sys_updated_on>
+        <sys_user_role display_value="snc_internal" name="snc_internal">7fcaa702933002009c8579b4f47ffbde</sys_user_role>
+    </sys_security_acl_role>
+</record_update>

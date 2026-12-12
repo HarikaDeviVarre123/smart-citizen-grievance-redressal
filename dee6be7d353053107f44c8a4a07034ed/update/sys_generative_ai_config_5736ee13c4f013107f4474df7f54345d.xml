@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_generative_ai_config">
+    <sys_generative_ai_config action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <additional_configurations>{"skill_config_id":"9736ee13c4f013107f4474df7f54348a"}</additional_configurations>
+        <ai_suggested>false</ai_suggested>
+        <definition>4b36ee13c4f013107f4474df7f54344c</definition>
+        <definition_table>sys_one_extend_capability_definition</definition_table>
+        <documentation/>
+        <max_tokens>500</max_tokens>
+        <min_word_count>-1</min_word_count>
+        <model>llm_generic_small</model>
+        <name>Incident Summarization</name>
+        <parent/>
+        <prompt>You are an AI assistant for a Smart Citizen Grievance Redressal System.
+Analyze the citizen complaint below and return ONLY one valid JSON object with no markdown, no code fences, and no extra explanation.
+
+Allowed mappings (choose the single best match):
+- If the complaint is about potholes, damaged roads, broken pavements, or road hazards:
+  "category": "roads", "department": "Roads Department"
+- If the complaint is about no water, low water pressure, leaking pipes, or contaminated water:
+  "category": "water_supply", "department": "Water Supply Department"
+- If the complaint is about broken streetlights, flickering lamps, dark streets, or electrical poles:
+  "category": "streetlights", "department": "Electrical Department"
+- If the complaint is about uncollected garbage, overflowing dustbins, waste dumping, or street cleaning:
+  "category": "sanitation", "department": "Sanitation Department"
+- If the complaint is about blocked drains, clogged sewers, manhole overflow, or stormwater flooding:
+  "category": "drainage", "department": "Drainage Department"
+
+Priority rules (return ONLY the numeric string "1", "2", "3", or "4"):
+- "1": Life-threatening emergency, exposed live wires, major flooding, or severe safety hazard
+- "2": Major disruption affecting a neighborhood or main road/water supply
+- "3": Standard civic issue needing normal attention
+- "4": Minor issue or general request
+
+Return exact JSON in this format:
+{
+  "category": "&lt;roads|water_supply|streetlights|sanitation|drainage&gt;",
+  "department": "&lt;Roads Department|Water Supply Department|Electrical Department|Sanitation Department|Drainage Department&gt;",
+  "priority": "&lt;1|2|3|4&gt;",
+  "summary": "&lt;One concise sentence summarizing the complaint in under 30 words&gt;"
+}
+
+Complaint Short Description: {{complaint_case.short_description}}
+Complaint Details: {{complaint_case.description}}
+Expected Outcome: {{complaint_case.expected_outcome}}</prompt>
+        <prompt_template_role>user</prompt_template_role>
+        <provider_company/>
+        <request_tokens>32018</request_tokens>
+        <show_in_prompt_library>true</show_in_prompt_library>
+        <state>published</state>
+        <structured_output_enabled>false</structured_output_enabled>
+        <structured_output_schema/>
+        <sys_class_name>sys_generative_ai_config</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 06:37:06</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>5736ee13c4f013107f4474df7f54345d</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>4b36ee13c4f013107f4474df7f54344c</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+        <sys_update_name>sys_generative_ai_config_5736ee13c4f013107f4474df7f54345d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-02 07:06:47</sys_updated_on>
+        <temperature>0.2</temperature>
+        <thinking_tokens>0</thinking_tokens>
+        <version>1</version>
+    </sys_generative_ai_config>
+</record_update>

@@ -1,0 +1,546 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.searchText = '';
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.adm-shell {&#13;
+  border-radius: 12px;&#13;
+  overflow: hidden;&#13;
+  border: 1px solid #dbe4f0;&#13;
+  background: #f4f7fb;&#13;
+  font-family: inherit;&#13;
+}&#13;
+.adm-topbar {&#13;
+  background: #0f2d52;&#13;
+  color: #ffffff;&#13;
+  padding: 12px 20px;&#13;
+  display: flex;&#13;
+  flex-wrap: wrap;&#13;
+  align-items: center;&#13;
+  justify-content: space-between;&#13;
+  gap: 14px;&#13;
+}&#13;
+.adm-brand { display: flex; align-items: center; gap: 12px; }&#13;
+.adm-logo {&#13;
+  width: 38px; height: 38px; border-radius: 8px;&#13;
+  background: rgba(255,255,255,0.14);&#13;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;&#13;
+}&#13;
+.adm-brand-title { font-size: 16px; font-weight: 700; }&#13;
+.adm-brand-sub { font-size: 11px; color: rgba(255,255,255,0.78); }&#13;
+.adm-search-wrap {&#13;
+  background: #ffffff; border-radius: 999px; padding: 6px 14px;&#13;
+  display: flex; align-items: center; gap: 8px; min-width: 240px; flex: 0 1 340px;&#13;
+}&#13;
+.adm-search-wrap i { color: #64748b; }&#13;
+.adm-search-wrap input {&#13;
+  border: none; outline: none; width: 100%; font-size: 13px; color: #0f172a;&#13;
+}&#13;
+.adm-user-pill { display: flex; align-items: center; gap: 8px; }&#13;
+.adm-user-pill i { font-size: 24px; color: #93c5fd; }&#13;
+.adm-user-name { font-size: 13px; font-weight: 600; line-height: 1.2; }&#13;
+.adm-user-role { font-size: 11px; color: rgba(255,255,255,0.75); }&#13;
+&#13;
+.adm-body { display: flex; min-height: 620px; }&#13;
+.adm-sidebar {&#13;
+  width: 205px; flex-shrink: 0; background: #102a49; color: #e2e8f0;&#13;
+  display: flex; flex-direction: column; justify-content: space-between; padding: 14px 10px;&#13;
+}&#13;
+.adm-nav { display: flex; flex-direction: column; gap: 6px; }&#13;
+.adm-nav-item {&#13;
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;&#13;
+  border-radius: 8px; color: #cbd5e1 !important; text-decoration: none !important;&#13;
+  font-size: 13px; font-weight: 500;&#13;
+}&#13;
+.adm-nav-item:hover { background: rgba(255,255,255,0.1); color: #ffffff !important; }&#13;
+.adm-nav-item.active { background: #2563eb; color: #ffffff !important; font-weight: 600; }&#13;
+.adm-sidebar-foot {&#13;
+  border-top: 1px solid rgba(255,255,255,0.12); padding-top: 12px;&#13;
+  display: flex; align-items: center; gap: 8px; font-size: 11px; color: #94a3b8;&#13;
+}&#13;
+&#13;
+.adm-main { flex: 1; padding: 18px 20px; min-width: 0; }&#13;
+.adm-welcome-row {&#13;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;&#13;
+  gap: 10px; margin-bottom: 16px;&#13;
+}&#13;
+.adm-welcome-row h2 { margin: 0; font-size: 22px; font-weight: 700; color: #0f172a; }&#13;
+.adm-subtitle { font-size: 13px; color: #64748b; }&#13;
+.adm-date-chip {&#13;
+  background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;&#13;
+  padding: 6px 12px; font-size: 12px; color: #334155; font-weight: 600;&#13;
+}&#13;
+&#13;
+.adm-kpi-row {&#13;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));&#13;
+  gap: 12px; margin-bottom: 16px;&#13;
+}&#13;
+.adm-kpi {&#13;
+  background: #ffffff; border-radius: 10px; padding: 14px;&#13;
+  border: 1px solid #e2e8f0; display: flex; align-items: center; gap: 12px;&#13;
+  box-shadow: 0 2px 6px rgba(15,23,42,0.04);&#13;
+}&#13;
+.kpi-icon {&#13;
+  width: 40px; height: 40px; border-radius: 10px;&#13;
+  display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;&#13;
+}&#13;
+.kpi-blue { background: #eff6ff; border-color: #bfdbfe; }&#13;
+.kpi-blue .kpi-icon { background: #2563eb; color: #fff; }&#13;
+.kpi-amber { background: #fffbeb; border-color: #fde68a; }&#13;
+.kpi-amber .kpi-icon { background: #f59e0b; color: #fff; }&#13;
+.kpi-green { background: #f0fdf4; border-color: #bbf7d0; }&#13;
+.kpi-green .kpi-icon { background: #16a34a; color: #fff; }&#13;
+.kpi-red { background: #fef2f2; border-color: #fecaca; }&#13;
+.kpi-red .kpi-icon { background: #dc2626; color: #fff; }&#13;
+.kpi-purple { background: #f5f3ff; border-color: #ddd6fe; }&#13;
+.kpi-purple .kpi-icon { background: #7c3aed; color: #fff; }&#13;
+.kpi-label { font-size: 12px; font-weight: 600; color: #475569; }&#13;
+.kpi-num { font-size: 24px; font-weight: 700; color: #0f172a; line-height: 1.15; }&#13;
+.kpi-sub { font-size: 11px; color: #64748b; }&#13;
+&#13;
+.adm-mid-grid {&#13;
+  display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);&#13;
+  gap: 14px; margin-bottom: 14px;&#13;
+}&#13;
+.adm-bot-grid {&#13;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));&#13;
+  gap: 14px;&#13;
+}&#13;
+.adm-card {&#13;
+  background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px;&#13;
+  padding: 14px 16px; box-shadow: 0 2px 6px rgba(15,23,42,0.04); min-width: 0;&#13;
+}&#13;
+.adm-card-head {&#13;
+  display: flex; align-items: center; justify-content: space-between;&#13;
+  font-size: 14px; font-weight: 700; color: #0f172a;&#13;
+  padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #f1f5f9;&#13;
+}&#13;
+.adm-card-head a { font-size: 12px; font-weight: 600; color: #2563eb; text-decoration: none; }&#13;
+&#13;
+.adm-table-wrap { overflow-x: auto; }&#13;
+.adm-table { width: 100%; border-collapse: collapse; font-size: 12px; }&#13;
+.adm-table th {&#13;
+  text-align: left; padding: 7px 8px; color: #64748b; font-weight: 600;&#13;
+  border-bottom: 1px solid #e2e8f0; white-space: nowrap;&#13;
+}&#13;
+.adm-table td { padding: 8px; border-bottom: 1px solid #f1f5f9; color: #1e293b; }&#13;
+.adm-id-link { font-weight: 700; color: #2563eb; text-decoration: none; }&#13;
+.adm-pill {&#13;
+  display: inline-block; padding: 2px 8px; border-radius: 999px;&#13;
+  font-size: 11px; font-weight: 600; white-space: nowrap;&#13;
+}&#13;
+.pill-open { background: #dbeafe; color: #1d4ed8; }&#13;
+.pill-closed { background: #dcfce7; color: #15803d; }&#13;
+.pill-review { background: #fef3c7; color: #b45309; }&#13;
+&#13;
+.adm-donut-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 6px; }&#13;
+.adm-donut {&#13;
+  width: 132px; height: 132px; border-radius: 50%;&#13;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;&#13;
+}&#13;
+.adm-donut-hole {&#13;
+  width: 80px; height: 80px; border-radius: 50%; background: #ffffff;&#13;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;&#13;
+}&#13;
+.donut-total { font-size: 20px; font-weight: 700; color: #0f172a; line-height: 1; }&#13;
+.donut-lbl { font-size: 10px; color: #64748b; }&#13;
+.adm-legend { flex: 1; min-width: 140px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; }&#13;
+.legend-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }&#13;
+.legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }&#13;
+.legend-name { flex: 1; color: #334155; }&#13;
+.legend-val { font-weight: 600; color: #0f172a; }&#13;
+&#13;
+.adm-updates { display: flex; flex-direction: column; gap: 10px; }&#13;
+.upd-item { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; }&#13;
+.upd-dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }&#13;
+.upd-text { color: #1e293b; }&#13;
+.upd-time { font-size: 11px; color: #64748b; }&#13;
+&#13;
+.txt-green { color: #16a34a; font-weight: 700; }&#13;
+.txt-amber { color: #d97706; font-weight: 700; }&#13;
+&#13;
+.adm-qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }&#13;
+.qa-btn {&#13;
+  display: flex; align-items: center; gap: 10px; padding: 10px;&#13;
+  border-radius: 8px; border: 1px solid #e2e8f0; text-decoration: none !important;&#13;
+  color: #0f172a !important; font-size: 12px; background: #f8fafc;&#13;
+}&#13;
+.qa-btn:hover { background: #eff6ff; border-color: #93c5fd; }&#13;
+.qa-btn i { font-size: 18px; }&#13;
+.qa-blue i { color: #2563eb; }&#13;
+.qa-green i { color: #16a34a; }&#13;
+.qa-purple i { color: #7c3aed; }&#13;
+.qa-teal i { color: #0d9488; }&#13;
+.qa-btn strong { display: block; font-size: 12px; }&#13;
+.qa-btn span { display: block; font-size: 11px; color: #64748b; }&#13;
+&#13;
+@media (max-width: 900px) {&#13;
+  .adm-sidebar { display: none; }&#13;
+  .adm-mid-grid { grid-template-columns: 1fr; }&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>smart_citizen_admin_dashboard</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Smart Citizen Admin Dashboard</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.userName = gs.getUserDisplayName() || 'City Admin';
+  data.today = new GlideDateTime().getLocalDate().getDisplayValue();
+
+  function countCases(encodedQuery) {
+    var ga = new GlideAggregate('sn_complaint_case');
+    if (encodedQuery) ga.addEncodedQuery(encodedQuery);
+    ga.addAggregate('COUNT');
+    ga.query();
+    return ga.next() ? (parseInt(ga.getAggregate('COUNT'), 10) || 0) : 0;
+  }
+
+  data.total = countCases('');
+  data.open = countCases('active=true');
+  data.resolved = countCases('stateIN3,6');
+  data.pendingAssign = countCases('active=true^assignment_groupISEMPTY');
+
+  var gaSla = new GlideAggregate('task_sla');
+  gaSla.addEncodedQuery('has_breached=true^task.numberSTARTSWITHCMPL');
+  gaSla.addAggregate('COUNT');
+  gaSla.query();
+  data.overdue = gaSla.next() ? (parseInt(gaSla.getAggregate('COUNT'), 10) || 0) : 0;
+
+  // Recent 6 Complaints
+  data.recent = [];
+  data.updates = [];
+  var gr = new GlideRecord('sn_complaint_case');
+  gr.orderByDesc('sys_updated_on');
+  gr.setLimit(6);
+  gr.query();
+  while (gr.next()) {
+    var st = gr.getDisplayValue('state') || 'Open';
+    var stVal = gr.getValue('state');
+    var stClass = 'pill-open';
+    var dotColor = '#2563eb';
+    if (stVal == '3' || stVal == '6') { stClass = 'pill-closed'; dotColor = '#16a34a'; }
+    else if (stVal == '18' || stVal == '20') { stClass = 'pill-review'; dotColor = '#f59e0b'; }
+
+    var dept = gr.getDisplayValue('assignment_group') || gr.getValue('x_snc_smart_citi_0_ai_department') || 'Unassigned';
+    data.recent.push({
+      sys_id: gr.getUniqueValue(),
+      number: gr.getValue('number'),
+      short_description: gr.getValue('short_description') || '(No description)',
+      location: gr.getDisplayValue('location') || 'N/A',
+      department: dept,
+      state: st,
+      stateClass: stClass,
+      opened: gr.getDisplayValue('opened_at')
+    });
+    if (data.updates.length < 4) {
+      data.updates.push({
+        number: gr.getValue('number'),
+        state: st,
+        department: dept,
+        dotColor: dotColor,
+        updated: gr.getDisplayValue('sys_updated_on')
+      });
+    }
+  }
+
+  // Category Donut Breakdown
+  var catDefs = [
+    { val: '10', label: 'Roads', color: '#2563eb' },
+    { val: '20', label: 'Water Supply', color: '#0d9488' },
+    { val: '30', label: 'Streetlights', color: '#f59e0b' },
+    { val: '40', label: 'Sanitation', color: '#7c3aed' },
+    { val: '50', label: 'Drainage', color: '#ec4899' }
+  ];
+  var catTotal = 0;
+  var i;
+  for (i = 0; i < catDefs.length; i++) {
+    catDefs[i].count = countCases('category=' + catDefs[i].val);
+    catTotal += catDefs[i].count;
+  }
+  data.categorizedTotal = catTotal;
+  data.categories = [];
+  var stops = [];
+  var acc = 0;
+  for (i = 0; i < catDefs.length; i++) {
+    var pct = catTotal > 0 ? Math.round((catDefs[i].count / catTotal) * 100) : 0;
+    data.categories.push({
+      label: catDefs[i].label,
+      color: catDefs[i].color,
+      count: catDefs[i].count,
+      pct: pct
+    });
+    if (catTotal > 0 && catDefs[i].count > 0) {
+      var nextAcc = acc + (catDefs[i].count / catTotal) * 100;
+      stops.push(catDefs[i].color + ' ' + acc.toFixed(1) + '% ' + nextAcc.toFixed(1) + '%');
+      acc = nextAcc;
+    }
+  }
+  data.donutGradient = stops.length > 0 ? 'conic-gradient(' + stops.join(', ') + ')' : '#e2e8f0';
+
+  // Department Performance Table
+  var deptDefs = [
+    { name: 'Roads Department', color: '#2563eb' },
+    { name: 'Water Supply Department', color: '#0d9488' },
+    { name: 'Electrical Department', color: '#f59e0b' },
+    { name: 'Sanitation Department', color: '#7c3aed' },
+    { name: 'Drainage Department', color: '#ec4899' }
+  ];
+  data.departments = [];
+  for (i = 0; i < deptDefs.length; i++) {
+    var dName = deptDefs[i].name;
+    data.departments.push({
+      name: dName,
+      color: deptDefs[i].color,
+      total: countCases('assignment_group.name=' + dName),
+      resolved: countCases('assignment_group.name=' + dName + '^stateIN3,6'),
+      pending: countCases('assignment_group.name=' + dName + '^active=true')
+    });
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 12:45:31</sys_created_on>
+        <sys_id>35f3fad59d0913107f447887970ee5fb</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Smart Citizen Admin Dashboard</sys_name>
+        <sys_package display_value="Smart Citizen Grievance Redressal System" source="x_snc_smart_citi_0">dee6be7d353053107f44c8a4a07034ed</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Smart Citizen Grievance Redressal System">dee6be7d353053107f44c8a4a07034ed</sys_scope>
+        <sys_update_name>sp_widget_35f3fad59d0913107f447887970ee5fb</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 12:47:23</sys_updated_on>
+        <template><![CDATA[<div class="adm-shell">
+  <!-- Top Navy Header -->
+  <div class="adm-topbar">
+    <div class="adm-brand">
+      <div class="adm-logo"><i class="fa fa-university"></i></div>
+      <div>
+        <div class="adm-brand-title">Smart Citizen Grievance Redressal System</div>
+        <div class="adm-brand-sub">Better City &nbsp;|&nbsp; Happier Citizens &nbsp;|&nbsp; A Cleaner Tomorrow</div>
+      </div>
+    </div>
+    <div class="adm-search-wrap">
+      <i class="fa fa-search"></i>
+      <input type="text" ng-model="c.searchText" placeholder="Search complaints, ID, location, department..." />
+    </div>
+    <div class="adm-user-pill">
+      <i class="fa fa-user-circle"></i>
+      <div>
+        <div class="adm-user-name">{{data.userName}}</div>
+        <div class="adm-user-role">City Admin</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Body: Sidebar + Main -->
+  <div class="adm-body">
+    <!-- Left Dark Navy Sidebar -->
+    <div class="adm-sidebar">
+      <div class="adm-nav">
+        <a href="?id=admin_dashboard" class="adm-nav-item active"><i class="fa fa-home"></i> Dashboard</a>
+        <a href="/sn_complaint_case_list.do" target="_blank" class="adm-nav-item"><i class="fa fa-file-text-o"></i> Complaints</a>
+        <a href="/sys_user_group_list.do?sysparm_query=nameENDSWITHDepartment" target="_blank" class="adm-nav-item"><i class="fa fa-building-o"></i> Departments</a>
+        <a href="/now/platform-analytics-workspace/dashboards" target="_blank" class="adm-nav-item"><i class="fa fa-bar-chart"></i> Analytics</a>
+        <a href="?id=citizen_home" class="adm-nav-item"><i class="fa fa-users"></i> Citizen Portal</a>
+        <a href="?id=citizen_complaint_submission" class="adm-nav-item"><i class="fa fa-plus-square-o"></i> New Complaint</a>
+      </div>
+      <div class="adm-sidebar-foot">
+        <i class="fa fa-shield"></i>
+        <div>Smart City<br/>Grievance System</div>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="adm-main">
+      <div class="adm-welcome-row">
+        <div>
+          <h2>Welcome, {{data.userName}}!</h2>
+          <div class="adm-subtitle">Here's what's happening with civic complaints across your city.</div>
+        </div>
+        <div class="adm-date-chip"><i class="fa fa-calendar"></i> {{data.today}}</div>
+      </div>
+
+      <!-- Top 5 KPI Cards -->
+      <div class="adm-kpi-row">
+        <div class="adm-kpi kpi-blue">
+          <div class="kpi-icon"><i class="fa fa-file-text"></i></div>
+          <div>
+            <div class="kpi-label">Total Complaints</div>
+            <div class="kpi-num">{{data.total}}</div>
+            <div class="kpi-sub">All civic records</div>
+          </div>
+        </div>
+        <div class="adm-kpi kpi-amber">
+          <div class="kpi-icon"><i class="fa fa-clock-o"></i></div>
+          <div>
+            <div class="kpi-label">Open / In Progress</div>
+            <div class="kpi-num">{{data.open}}</div>
+            <div class="kpi-sub">Active cases</div>
+          </div>
+        </div>
+        <div class="adm-kpi kpi-green">
+          <div class="kpi-icon"><i class="fa fa-check-circle"></i></div>
+          <div>
+            <div class="kpi-label">Resolved / Closed</div>
+            <div class="kpi-num">{{data.resolved}}</div>
+            <div class="kpi-sub">Completed cases</div>
+          </div>
+        </div>
+        <div class="adm-kpi kpi-red">
+          <div class="kpi-icon"><i class="fa fa-exclamation-circle"></i></div>
+          <div>
+            <div class="kpi-label">SLA Breaches</div>
+            <div class="kpi-num">{{data.overdue}}</div>
+            <div class="kpi-sub">Overdue SLAs</div>
+          </div>
+        </div>
+        <div class="adm-kpi kpi-purple">
+          <div class="kpi-icon"><i class="fa fa-user-times"></i></div>
+          <div>
+            <div class="kpi-label">Pending Assignment</div>
+            <div class="kpi-num">{{data.pendingAssign}}</div>
+            <div class="kpi-sub">Awaiting group</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Row: Recent Complaints + Complaints by Category -->
+      <div class="adm-mid-grid">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <span>Recent Complaints</span>
+            <a href="/sn_complaint_case_list.do" target="_blank">View All →</a>
+          </div>
+          <div class="adm-table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Issue</th>
+                  <th>Location</th>
+                  <th>Department</th>
+                  <th>Status</th>
+                  <th>Opened</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="item in data.recent | filter:c.searchText">
+                  <td><a href="/sn_complaint_case.do?sys_id={{item.sys_id}}" target="_blank" class="adm-id-link">{{item.number}}</a></td>
+                  <td>{{item.short_description}}</td>
+                  <td>{{item.location}}</td>
+                  <td>{{item.department}}</td>
+                  <td><span class="adm-pill" ng-class="item.stateClass">{{item.state}}</span></td>
+                  <td>{{item.opened}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <span>Complaints by Category</span>
+          </div>
+          <div class="adm-donut-wrap">
+            <div class="adm-donut" ng-style="{'background': data.donutGradient}">
+              <div class="adm-donut-hole">
+                <div class="donut-total">{{data.categorizedTotal}}</div>
+                <div class="donut-lbl">Categorized</div>
+              </div>
+            </div>
+            <div class="adm-legend">
+              <div class="legend-row" ng-repeat="cat in data.categories">
+                <span class="legend-dot" ng-style="{'background': cat.color}"></span>
+                <span class="legend-name">{{cat.label}}</span>
+                <span class="legend-val">{{cat.count}} ({{cat.pct}}%)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Latest Updates + Departments Performance + Quick Actions -->
+      <div class="adm-bot-grid">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <span><i class="fa fa-bell-o"></i> Latest Updates</span>
+          </div>
+          <div class="adm-updates">
+            <div class="upd-item" ng-repeat="u in data.updates">
+              <span class="upd-dot" ng-style="{'background': u.dotColor}"></span>
+              <div>
+                <div class="upd-text"><strong>{{u.number}}</strong> ({{u.state}}) — {{u.department}}</div>
+                <div class="upd-time">{{u.updated}}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <span><i class="fa fa-bar-chart"></i> Departments Performance</span>
+            <a href="/sys_user_group_list.do?sysparm_query=nameENDSWITHDepartment" target="_blank">View Details →</a>
+          </div>
+          <table class="adm-table">
+            <thead>
+              <tr>
+                <th>Department</th>
+                <th>Total</th>
+                <th>Resolved</th>
+                <th>Pending</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="d in data.departments">
+                <td><span class="legend-dot" ng-style="{'background': d.color}"></span> {{d.name}}</td>
+                <td><strong>{{d.total}}</strong></td>
+                <td class="txt-green">{{d.resolved}}</td>
+                <td class="txt-amber">{{d.pending}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <span><i class="fa fa-bolt"></i> Quick Actions</span>
+          </div>
+          <div class="adm-qa-grid">
+            <a href="?id=citizen_complaint_submission" class="qa-btn qa-blue">
+              <i class="fa fa-plus-circle"></i>
+              <div><strong>Register Complaint</strong><span>Citizen submission form</span></div>
+            </a>
+            <a href="?id=my_complaints" class="qa-btn qa-green">
+              <i class="fa fa-map-marker"></i>
+              <div><strong>Track Complaints</strong><span>Citizen status tracker</span></div>
+            </a>
+            <a href="/now/platform-analytics-workspace/dashboards" target="_blank" class="qa-btn qa-purple">
+              <i class="fa fa-pie-chart"></i>
+              <div><strong>Platform Analytics</strong><span>Open SLA &amp; CSAT charts</span></div>
+            </a>
+            <a href="/sys_user_group_list.do?sysparm_query=nameENDSWITHDepartment" target="_blank" class="qa-btn qa-teal">
+              <i class="fa fa-users"></i>
+              <div><strong>Manage Departments</strong><span>View &amp; assign groups</span></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>
